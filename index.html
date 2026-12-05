@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Systems</title>
+<meta name="description" content="Apex Systems builds websites and simple automations for cafés, restaurants and small businesses in Australia.">
+<link rel="icon" href="mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday business explainer: plain, confident, specific
+   IDEA the logo itself: sharp white lines on black, with green lighting up what you can press
+   PICTURE a laptop + phone showing a café site, wired to three automation cards
+   COLOUR black ground, white ink (from the logo), neon green #39ff14 for everything clickable
+   TYPE Hanken Grotesk throughout, weight contrast does the work
+   LAYOUT title across the top, drawing full width beneath; sections as banded rows */
+:root{color-scheme:dark;--bg:#000000;--ink:#ffffff;--soft:#a9a9a9;--con:#0e0e0e;--con2:#070707;--line:#262626;--y:#39ff14;--yk:#000000;--card:#111111}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.con{background:var(--con)}
+.con2{background:var(--con2)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:44ch}
+.muted{color:var(--soft)}
+.nowrap{white-space:nowrap}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo img{display:block;height:40px;width:auto}
+.flogo{display:block;height:34px;width:auto;margin-bottom:6px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--y)}
+.btn:hover{filter:brightness(1.08)}
+.btn:not(.y):hover{border-color:var(--y);color:var(--y)}
+.site:hover .u{color:var(--y)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.y{background:var(--y);color:var(--yk);border-color:var(--y);box-shadow:0 0 18px color-mix(in srgb,var(--y) 45%,transparent)}
+.btn:focus-visible,.links a:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+/* hero */
+.hero{padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.facts div{padding:14px 14px 4px 0}
+.facts strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.stage{margin-top:clamp(28px,4vw,48px);background:var(--con);border-radius:14px 14px 0 0;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.head p{margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:22px 22px 8px 0;border-top:2px solid var(--ink);position:relative}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:14px}
+.step:first-child .n{background:var(--y);color:var(--yk)}
+.step h3{margin-bottom:8px}
+.step .t{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.step p{font-size:16px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.autos{display:grid;gap:12px}
+.auto{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.auto svg{grid-row:span 2;width:44px;height:44px}
+.auto h3{font-size:18px}
+.auto p{margin:0;font-size:15.5px;color:var(--soft)}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.flow h3{margin-bottom:6px}
+.flow ol{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.flow li{position:relative;padding:0 0 22px 46px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--line)}
+.flow li:last-child::before{display:none}
+.flow .dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:8px;background:#000;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.flow li.hot .dot{background:var(--y);color:var(--yk)}
+.flow b{display:block;font-size:16px}
+.flow span{font-size:15px;color:var(--soft)}
+.flow .tm{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--y);box-shadow:0 0 0 1px var(--y),0 0 28px color-mix(in srgb,var(--y) 30%,transparent)}
+.tag{align-self:flex-start;background:var(--y);color:var(--yk);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.price{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1;margin:10px 0 4px;white-space:nowrap}
+.price small{font-size:15px;font-weight:600;color:var(--soft);letter-spacing:0}
+.plan ul{margin:14px 0 0;padding:0;list-style:none;font-size:15.5px}
+.plan li{padding:7px 0 7px 26px;border-top:1px solid var(--line);position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:7px;border-left:2.5px solid var(--y);border-bottom:2.5px solid var(--y);transform:rotate(-45deg)}
+.care{margin-top:28px;border-top:2px solid var(--ink)}
+.care .row{display:grid;grid-template-columns:minmax(0,12em) auto minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.care .row b{font-size:18px}
+.care .row .p{font-weight:800;font-size:20px;white-space:nowrap}
+.care .row span{color:var(--soft);font-size:15.5px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.site{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.site:hover{border-color:var(--y)}
+.site .shot{aspect-ratio:16/9;display:block;width:100%;height:auto;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#0e0e0e;border-bottom:1px solid var(--line)}
+.bar i{width:8px;height:8px;border-radius:50%;background:#3a3a3a}
+.bar em{font-style:normal;font-size:12px;color:var(--soft);margin:0 auto;background:#1a1a1a;border-radius:999px;padding:2px 14px}
+.site div{padding:18px 20px}
+.site h3{margin-bottom:4px}
+.site p{margin:0;font-size:15.5px;color:var(--soft)}
+.site .u{font-weight:700;font-size:14px;margin-top:8px;display:block;color:var(--y)}
+/* faq */
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:14px 40px 14px 0;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:26px;font-weight:500;color:var(--y)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--soft);max-width:68ch}
+/* contact */
+.cta{background:#ffffff;color:#000000}
+.cta .btn.y{box-shadow:none;border-color:#000}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.cta .lead{color:#3d3d3d}
+.card2{background:#000;color:#fff;border-radius:14px;padding:24px}
+.card2 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.card2 dt{font-size:14px;color:var(--soft);font-weight:600}
+.card2 dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.card2 .btn{margin-top:18px;width:100%}
+.card2 .btn.ghost{margin-top:10px;border-color:#fff;color:#fff}
+.card2 .btn.ghost:hover{border-color:var(--y);color:var(--y)}
+.card2 dd a{text-decoration:none}
+.card2 dd a:hover{color:var(--y)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}.plan.pop{order:-1}}
+@media (max-width:720px){.htop,.head,.two,.cta .wrap{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:minmax(0,1fr)}.links{display:none}.care .row{grid-template-columns:minmax(0,1fr) auto}.care .row span{grid-column:1/-1}}
+@media (max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:22px}}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,100%{opacity:.35}50%{opacity:1}}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Apex Systems home"><img src="logo-white.png" alt="Apex Systems" width="132" height="46"></a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#automations">Automations</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#work">Our work</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn y" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <h1>Websites and automations for cafés, restaurants and small businesses</h1>
+        <p class="lead" style="margin-top:18px">Apex Systems builds you a proper website, connects it to the tools you already use, and sets up small automations that save you time every week. You deal with one person from start to finish.</p>
+        <div class="hcta">
+          <a class="btn y" href="#contact">Book a free demo</a>
+          <a class="btn" href="#how">See what's involved</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="At a glance">
+        <div><strong>~2 weeks</strong><span>from sign-off to launch</span></div>
+        <div><strong>50%</strong><span>deposit, rest on launch</span></div>
+        <div><strong>Free</strong><span>demo before you pay</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 1200 430" role="img">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b29"/><stop offset="1" stop-color="#151514"/></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efe6"/><stop offset="1" stop-color="#e2dccf"/></linearGradient>
+          <g id="chk"><circle r="11" fill="#39ff14"/><path d="M-5 0l3.5 3.5L5.5-4" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </defs>
+        <!-- floor shadow -->
+        <ellipse cx="470" cy="420" rx="380" ry="16" fill="#39ff14" opacity=".08"/>
+        <!-- laptop -->
+        <rect x="150" y="40" width="640" height="370" rx="18" fill="url(#scr)" stroke="#3a3a3a" stroke-width="2"/>
+        <rect x="168" y="58" width="604" height="334" rx="6" fill="url(#sky)"/>
+        <!-- browser bar -->
+        <rect x="168" y="58" width="604" height="30" rx="6" fill="#ffffff"/>
+        <circle cx="186" cy="73" r="5" fill="#d8d8d4"/><circle cx="202" cy="73" r="5" fill="#d8d8d4"/><circle cx="218" cy="73" r="5" fill="#d8d8d4"/>
+        <rect x="250" y="64" width="300" height="18" rx="9" fill="#ececea"/>
+        <text x="266" y="77" font-size="11" fill="#55554f">yourcafe.com.au</text>
+        <!-- site nav -->
+        <text x="192" y="118" font-size="16" font-weight="800" fill="#111">Harbour Street Café</text>
+        <text x="520" y="117" font-size="12" fill="#55554f">Menu</text><text x="566" y="117" font-size="12" fill="#55554f">Hours</text><text x="614" y="117" font-size="12" fill="#55554f">Find us</text>
+        <rect x="676" y="102" width="78" height="24" rx="12" fill="#111"/><text x="715" y="118" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Order now</text>
+        <!-- hero image block -->
+        <rect x="192" y="140" width="250" height="150" rx="10" fill="#c9b79c"/>
+        <circle cx="317" cy="232" r="52" fill="#f6f2ea"/><circle cx="317" cy="232" r="38" fill="#7a4e2d"/><circle cx="317" cy="232" r="38" fill="none" stroke="#a87048" stroke-width="3" stroke-dasharray="4 8"/>
+        <ellipse cx="317" cy="294" rx="70" ry="6" fill="#000" opacity=".12"/>
+        <text x="462" y="166" font-size="22" font-weight="800" fill="#111">Good coffee,</text>
+        <text x="462" y="192" font-size="22" font-weight="800" fill="#111">all-day breakfast</text>
+        <rect x="462" y="208" width="210" height="8" rx="4" fill="#cfc8ba"/><rect x="462" y="224" width="170" height="8" rx="4" fill="#cfc8ba"/>
+        <rect x="462" y="248" width="104" height="30" rx="8" fill="#39ff14"/><text x="514" y="268" font-size="12" font-weight="800" fill="#111" text-anchor="middle">Book a table</text>
+        <rect x="574" y="248" width="94" height="30" rx="8" fill="none" stroke="#111" stroke-width="1.5"/><text x="621" y="268" font-size="12" font-weight="700" fill="#111" text-anchor="middle">View menu</text>
+        <!-- menu rows -->
+        <rect x="192" y="308" width="562" height="70" rx="10" fill="#ffffff"/>
+        <text x="208" y="332" font-size="12" font-weight="800" fill="#111">Smashed avo</text><text x="400" y="332" font-size="12" fill="#55554f">$19</text>
+        <text x="208" y="352" font-size="12" font-weight="800" fill="#111">Big breakfast</text><text x="400" y="352" font-size="12" fill="#55554f">$24</text>
+        <text x="460" y="332" font-size="12" font-weight="800" fill="#111">Flat white</text><text x="640" y="332" font-size="12" fill="#55554f">$5</text>
+        <text x="460" y="352" font-size="12" font-weight="800" fill="#111">Iced latte</text><text x="640" y="352" font-size="12" fill="#55554f">$6.5</text>
+        <rect x="208" y="362" width="44" height="6" rx="3" fill="#e5e0d6"/>
+        <!-- phone -->
+        <rect x="700" y="150" width="150" height="270" rx="22" fill="#111" stroke="#3a3a3a" stroke-width="2"/>
+        <rect x="709" y="160" width="132" height="250" rx="15" fill="#ffffff"/>
+        <rect x="752" y="166" width="46" height="8" rx="4" fill="#111"/>
+        <text x="721" y="196" font-size="11" font-weight="800" fill="#111">Harbour Street</text>
+        <rect x="721" y="206" width="108" height="70" rx="8" fill="#c9b79c"/><circle cx="775" cy="241" r="22" fill="#7a4e2d"/>
+        <rect x="721" y="286" width="108" height="26" rx="7" fill="#39ff14"/><text x="775" y="303" font-size="11" font-weight="800" fill="#111" text-anchor="middle">Order pickup</text>
+        <rect x="721" y="320" width="90" height="6" rx="3" fill="#e5e0d6"/><rect x="721" y="334" width="70" height="6" rx="3" fill="#e5e0d6"/>
+        <rect x="721" y="352" width="108" height="40" rx="7" fill="#f4f4f2"/><text x="730" y="370" font-size="9.5" font-weight="700" fill="#111">Open today</text><text x="730" y="384" font-size="9.5" fill="#55554f">7am – 3pm</text>
+        <!-- wires -->
+        <g fill="none" stroke="#39ff14" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round" class="pulse">
+          <path d="M850 220 C 900 220, 900 92, 950 92"/>
+          <path d="M850 270 C 905 270, 905 214, 950 214"/>
+          <path d="M850 330 C 900 330, 900 336, 950 336"/>
+        </g>
+        <!-- automation cards -->
+        <g font-size="14">
+          <rect x="950" y="52" width="226" height="82" rx="12" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+          <use href="#chk" x="976" y="80"/>
+          <text x="996" y="85" font-weight="800" fill="#111">Order comes in</text>
+          <text x="976" y="112" font-size="12.5" fill="#55554f">Kitchen + customer notified</text>
+          <rect x="950" y="174" width="226" height="82" rx="12" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+          <use href="#chk" x="976" y="202"/>
+          <text x="996" y="207" font-weight="800" fill="#111">Enquiry answered</text>
+          <text x="976" y="234" font-size="12.5" fill="#55554f">Instant reply, saved to a sheet</text>
+          <rect x="950" y="296" width="226" height="82" rx="12" fill="#39ff14"/>
+          <use href="#chk" x="976" y="324"/>
+          <text x="996" y="329" font-weight="800" fill="#111">Review requested</text>
+          <text x="976" y="356" font-size="12.5" fill="#111">Sent the day after a visit</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band con2" id="what">
+  <div class="wrap two">
+    <div>
+      <h2>What Apex Systems does</h2>
+    </div>
+    <div>
+      <p>Lots of good local businesses run on a Facebook page, a Google listing and a phone that never stops ringing. Customers go looking for a menu, opening hours or a way to book, can't find it quickly, and end up somewhere else.</p>
+      <p>Apex Systems fixes that in two parts. First, a clean, fast website with everything a customer needs on one screen: menu, hours, location, bookings and online ordering. Second, a few small automations behind it, so routine jobs like answering enquiries, chasing reviews and reminding regulars happen without you lifting a finger.</p>
+      <p class="muted" style="margin:0">Based in Melbourne, working with businesses across Australia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>What's involved</h2>
+      <p class="lead">Four steps. You spend about an hour of your time in total; Apex does the rest.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div class="t">15–20 min call</div><h3>Quick chat</h3><p>We talk about your business, what customers ask you most, and what's eating your time. No cost, no obligation.</p></div>
+      <div class="step"><span class="n">2</span><div class="t">Free, within a few days</div><h3>See a demo</h3><p>You get a sample homepage built with your own name, menu and photos, so you can see exactly what you'd be getting before paying anything.</p></div>
+      <div class="step"><span class="n">3</span><div class="t">About 2 weeks</div><h3>Build</h3><p>Once you're happy, a 50% deposit starts the build. You send your logo, menu and any photos; Apex writes the rest and sets up bookings, ordering and automations.</p></div>
+      <div class="step"><span class="n">4</span><div class="t">Launch day</div><h3>Go live</h3><p>The site goes live on your own domain, linked to your Google listing. The balance is paid on launch, and you can pick a care plan to keep it updated.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band con" id="automations">
+  <div class="wrap">
+    <div class="head">
+      <h2>Automations that save you time</h2>
+      <p class="lead">Small, reliable workflows that run in the background. Each one is set up to suit how your business already works.</p>
+    </div>
+    <div class="two">
+      <div class="autos">
+        <div class="auto"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#39ff14"/><path d="M12 15h20v14H18l-6 5z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>Instant replies to enquiries</h3><p>Function, catering or booking enquiries get a friendly reply straight away, with the details logged to a spreadsheet so nothing slips through.</p></div>
+        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><path d="M22 11l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L22 27.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#39ff14"/></svg><h3>Google review requests</h3><p>A short message the day after a booking or order, asking happy customers to leave a review. More reviews means you show up higher on Google Maps.</p></div>
+        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><rect x="12" y="13" width="20" height="19" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 19h20M17 10v6M27 10v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Rebooking reminders</h3><p>For appointment businesses: a text a few weeks after a visit inviting the customer back, with a link straight to your booking page.</p></div>
+        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><path d="M13 16h18l-2 12H15z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 16a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="2.2"/></svg><h3>Online ordering and delivery</h3><p>Pickup orders through Square or your own system, delivery through Uber Direct or the apps, all linked from your site so customers order from you directly.</p></div>
+        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><rect x="12" y="12" width="20" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 19h20M12 25h20M19 12v20" stroke="#fff" stroke-width="2"/></svg><h3>Forms to spreadsheets</h3><p>Feedback forms, sign-ups and leads land in a Google Sheet automatically, ready to sort, follow up or send to your accountant.</p></div>
+      </div>
+      <div class="flow">
+        <h3>Example: a function enquiry</h3>
+        <p class="muted" style="margin:0;font-size:15.5px">What happens when someone asks about a 30th birthday booking at 10pm on a Sunday.</p>
+        <ol>
+          <li class="hot"><span class="dot">1</span><b>Customer fills in the enquiry form</b><span>Date, guest numbers, budget.</span> <span class="tm">10:02 pm</span></li>
+          <li><span class="dot">2</span><b>They get an instant reply</b><span>Thanks, your function pack attached, and when you'll call them back.</span> <span class="tm">10:02 pm</span></li>
+          <li><span class="dot">3</span><b>You get a summary</b><span>By email or text, and the details are added to your bookings sheet.</span> <span class="tm">10:02 pm</span></li>
+          <li><span class="dot">4</span><b>You call them in the morning</b><span>Everything you need is already in front of you.</span> <span class="tm">9:00 am</span></li>
+          <li class="hot"><span class="dot">5</span><b>After the event, a review request</b><span>Sent automatically the next day.</span> <span class="tm">next day</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Website packages</h2>
+      <p class="lead">One-off setup prices in AUD. Start small and upgrade later by paying only the difference.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price"><small>from </small>$1,200</div>
+        <p class="muted" style="margin:0;font-size:15.5px">A one-page site with the essentials.</p>
+        <ul>
+          <li>Menu built into the page, not a PDF</li>
+          <li>Opening hours and location map</li>
+          <li>Contact details, tap to call</li>
+          <li>Mobile-friendly design</li>
+          <li>Connected to your own domain</li>
+        </ul>
+      </div>
+      <div class="plan pop">
+        <span class="tag">Most popular</span>
+        <h3>Standard</h3>
+        <div class="price"><small>from </small>$2,500</div>
+        <p class="muted" style="margin:0;font-size:15.5px">Everything in Starter, plus bookings and ordering.</p>
+        <ul>
+          <li>Online reservations (OpenTable, ResDiary, NowBookIt and others)</li>
+          <li>Online ordering links or your own system</li>
+          <li>Photo gallery and Instagram feed</li>
+          <li>Linked to your Google Business Profile</li>
+          <li>Local SEO setup</li>
+          <li>Two rounds of revisions</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Premium</h3>
+        <div class="price"><small>from </small>$4,000</div>
+        <p class="muted" style="margin:0;font-size:15.5px">Everything in Standard, plus functions and an automation.</p>
+        <ul>
+          <li>Functions and events page with enquiry form</li>
+          <li>Multiple menus: lunch, dinner, drinks, specials</li>
+          <li>Dietary and allergen tags</li>
+          <li>Gift voucher links</li>
+          <li>Extra pages to rank for your cuisine and suburb</li>
+          <li>One automation included</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="care">
+      <div class="row"><b>Essentials care</b><span class="p">$99/mo</span><span>Hosting, security and uptime monitoring, plus minor updates like prices and hours.</span></div>
+      <div class="row"><b>Growth care</b><span class="p">$179/mo</span><span>Unlimited small updates, seasonal menu changes, holiday hours and a specials banner.</span></div>
+      <div class="row"><b>Pro care</b><span class="p">$249/mo</span><span>Everything in Growth, plus a monthly Google Business Profile post and fresh photo updates.</span></div>
+    </div>
+    <p class="note">Care plans are month to month. Extra automations outside a package are quoted per job. Other work is $75 an hour in 30-minute blocks, with a written quote first for anything over two hours. Moving premises? Updating your address, map and hours is free.</p>
+  </div>
+</section>
+
+<section class="band con2" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sites we've built</h2>
+      <p class="lead">Live sites built and run by Apex Systems' founder, Hudson. Have a click around.</p>
+    </div>
+    <div class="work">
+      <a class="site" href="https://ggdetailing.com.au" target="_blank" rel="noopener">
+        <span class="bar"><i></i><i></i><i></i><em>ggdetailing.com.au</em></span><img class="shot" src="shot-gg.jpg" alt="G&amp;G Detailing home page" width="1120" height="630" loading="lazy">
+        <div><h3>G&amp;G Detailing</h3><p>16-page site for a mobile car detailing business, with online bookings built in.</p><span class="u">ggdetailing.com.au</span></div>
+      </a>
+      <a class="site" href="https://arvoco.com.au" target="_blank" rel="noopener">
+        <span class="bar"><i></i><i></i><i></i><em>arvoco.com.au</em></span><img class="shot" src="shot-arvo.jpg" alt="Arvo Co home page" width="1120" height="630" loading="lazy">
+        <div><h3>Arvo Co</h3><p>Online store for an Australian beach-gear brand, with checkout and payments connected.</p><span class="u">arvoco.com.au</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2>Common questions</h2>
+      <p class="lead" style="margin-top:16px">Anything not covered here, just ask.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Do I need to know anything technical?</summary><p>No. You tell us about your business and send a logo, menu and a few photos if you have them. Apex handles the domain, design, writing, setup and launch.</p></details>
+      <details><summary>Who owns the website and domain?</summary><p>You do. The domain is registered in your business's name. A domain usually costs about $20–40 a year.</p></details>
+      <details><summary>How much does it cost to keep running?</summary><p>With a care plan, hosting, security and updates are all included. Without one, you pay the website platform's subscription yourself (about $40 a month) and make your own changes.</p></details>
+      <details><summary>How do payments work?</summary><p>A 50% deposit to start the build, and the balance when the site goes live. Care plans are billed monthly and can be cancelled with written notice once any minimum term is finished.</p></details>
+      <details><summary>Can I start small and add things later?</summary><p>Yes. Start on Starter or Standard and upgrade whenever you like by paying only the difference between packages. Automations can be added at any time.</p></details>
+      <details><summary>I already have Uber Eats or a booking system. Do I have to change?</summary><p>No. Your website links to the systems you already use. If you'd like to take orders directly and avoid app commissions, we can set that up too.</p></details>
+      <details><summary>How long does it take?</summary><p>About two weeks from sign-off, depending on how quickly we get your menu and photos. The demo comes first and is free.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>See what your business could look like</h2>
+      <p class="lead" style="margin-top:16px">Send a quick email or give Hudson a call with your business name. You'll get a free sample homepage built with your own details, and a short call to walk through it. No obligation.</p>
+    </div>
+    <div class="card2">
+      <dl>
+        <dt>Contact</dt><dd>Hudson, Apex Systems</dd>
+        <dt>Phone</dt><dd><a href="tel:+61432973286" class="nowrap">+61 432 973 286</a></dd>
+        <dt>Email</dt><dd>hudson@apexsystemsweb.com</dd>
+        <dt>Based in</dt><dd>Melbourne, Victoria</dd>
+        <dt>Works with</dt><dd>Businesses across Australia</dd>
+      </dl>
+      <a class="btn y" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo">Email for a free demo</a>
+      <a class="btn ghost" href="tel:+61432973286">Call +61 432 973 286</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><img class="flogo" src="logo-white.png" alt="Apex Systems" width="98" height="34">© 2026 Apex Systems</span>
+    <span>hudson@apexsystemsweb.com · <a href="tel:+61432973286" style="text-decoration:none">+61 432 973 286</a></span>
+  </div>
+</footer>
+</body>
+</html>
