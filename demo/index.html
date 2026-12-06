@@ -137,6 +137,8 @@ label.f small{font-weight:400;color:var(--mut)}
 .cmp .tr i.s{background:var(--leaf)}
 .cmp b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .keep{font-size:18px;margin:18px 0 0}
+.net{margin:8px 0 0;font-size:16px}
+.net b{white-space:nowrap;color:var(--figt)}
 .keep strong{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,40px);color:var(--leaf);white-space:nowrap}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 24px;margin-top:14px}
 .how div{border-top:3px solid var(--fig);padding-top:10px}
@@ -177,7 +179,8 @@ label.f small{font-weight:400;color:var(--mut)}
 <span id="l1">Uber Eats (30%)</span><div class="tr"><i id="b1"></i></div><b id="v1"></b>
 <span>Your own ordering (Square 2.2%)</span><div class="tr"><i class="s" id="b2"></i></div><b id="v2"></b>
 </div>
-<p class="keep">You keep <strong id="sv"></strong> more per order, about <strong id="sy"></strong> a year.</p>
+<p class="keep">Switching saves you <strong id="sv"></strong> per order, about <strong id="sy"></strong> a year.</p>
+<p class="net">From a <span id="nv"></span> order you get <b id="n1"></b> on Uber Eats, vs <b id="n2"></b> with your own ordering.</p>
 <p class="fine">Uber Eats commission depends on your plan; 25–30% is typical for delivery. Square's online card fee in Australia is 2.2%. With Uber Direct the customer pays the delivery fee at checkout, so it isn't counted here. Your website care plan isn't included in these sums.</p>
 </div>
 <h2>How it works</h2>
@@ -361,7 +364,7 @@ const calc=()=>{const v=+ov.value,c=+cm.value/100,n=Math.max(0,+wk.value||0);con
 $('#ovo').textContent='$'+v;$('#l1').textContent=`Uber Eats (${cm.value}%)`;
 $('#v1').textContent=money(u);$('#v2').textContent=money(q);
 $('#b1').style.width='100%';$('#b2').style.width=(q/u*100)+'%';
-$('#sv').textContent=money(u-q);$('#sy').textContent='$'+Math.round((u-q)*n*52).toLocaleString('en-AU')};
+$('#sv').textContent=money(u-q);$('#nv').textContent='$'+v;$('#n1').textContent=money(v-u);$('#n2').textContent=money(v-q);$('#sy').textContent='$'+Math.round((u-q)*n*52).toLocaleString('en-AU')};
 [ov,wk,cm].forEach(x=>x.addEventListener('input',calc));
 calc();render();
 }
