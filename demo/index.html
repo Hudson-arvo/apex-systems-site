@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café Ordering Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a real café's own ordering app, shown to café owners
+   IDEA the café's ordering app on a phone, with the kitchen screen one tap away
+   PICTURE the working app in a phone frame, opened on the menu
+   COLOUR white ground, fig #4a1d3f dominant, leaf #2f6b4f support, saffron #f2a516 accent
+   TYPE Fraunces display + Figtree text
+   LAYOUT laptop: phone left, owner panel right; phone: title, app, then owner panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151013);--ink:light-dark(#1f1419,#f4edf1);--mut:light-dark(#6c5a64,#b9a8b2);--fig:#4a1d3f;--figt:light-dark(#4a1d3f,#e4abd3);--leaf:light-dark(#2f6b4f,#86cfa9);--sun:#f2a516;--line:light-dark(#ece1e7,#34292f);--card:light-dark(#faf5f8,#1f181c);--btn:light-dark(#4a1d3f,#7b3569)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:var(--figt)}
+.strip{background:var(--fig);color:#fff;font-size:14px;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.strip a{color:#fff}
+.wrap{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-areas:"app head" "app rest";column-gap:clamp(28px,5vw,72px);align-items:start}
+.head{grid-area:head}.rest{grid-area:rest}.appcol{grid-area:app;position:sticky;top:16px}
+.head h1{font-size:clamp(32px,4vw,48px);color:var(--figt)}
+.head p{color:var(--mut);max-width:60ch;margin:12px 0 0}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--btn);color:#fff}
+.phone{position:relative;height:min(800px,calc(100svh - 110px));min-height:560px;border:10px solid #120c10;border-radius:38px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.scr{flex:1;overflow-y:auto;position:relative;padding-bottom:96px}
+.hero{background:var(--fig);color:#fff;padding:22px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px;align-items:end}
+.hero h2{font-size:30px}
+.hero p{margin:6px 0 12px;font-size:14px;opacity:.85}
+.seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:inherit;border-radius:999px;padding:0 16px;min-height:38px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#4a1d3f}
+.cseg{background:var(--card);border:1px solid var(--line)}
+.cseg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.trk{display:flex;justify-content:space-between;gap:8px;width:calc(100% - 24px);margin:12px 12px 0;border:0;border-radius:14px;background:light-dark(#fff4dc,#3a2c12);color:inherit;padding:12px 14px;text-align:left;font-weight:600}
+.trk span{color:var(--figt);white-space:nowrap}
+.chips{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;font-weight:600;font-size:14px}
+.chips button.on{background:var(--btn);border-color:transparent;color:#fff}
+.cat{padding:16px 12px 4px}
+.cat h3{font-size:22px;margin:0 4px 8px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 4px;border-bottom:1px solid var(--line)}
+.item b{display:block;font-weight:600}
+.item small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.item .pr{font-weight:700;white-space:nowrap;text-align:right}
+.item .pr i{display:block;font-style:normal;margin-top:4px;width:30px;height:30px;line-height:28px;text-align:center;border-radius:50%;background:var(--btn);color:#fff;margin-left:auto}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--card);display:grid;place-items:center}
+.ic svg{width:38px;height:38px}
+.ic.big{width:64px;height:64px;flex:none}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;border:0;border-radius:16px;background:var(--btn);color:#fff;min-height:54px;padding:0 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 8px 20px rgba(40,10,30,.25)}
+.bar[hidden]{display:none}
+.sheet{position:absolute;inset:0;z-index:5;background:rgba(20,8,16,.45);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.on{opacity:1;pointer-events:auto}
+.panel{background:var(--bg);width:100%;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px 20px;transform:translateY(30px);transition:transform .25s}
+.sheet.on .panel{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet,.panel{transition:none}}
+.x{float:right;border:0;background:var(--card);border-radius:50%;width:40px;height:40px;font-size:20px;line-height:1}
+.sh-h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.sh-h h3{font-size:24px}
+.sh-h p{margin:4px 0 0;color:var(--mut);font-size:14px}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:700;padding:0;margin-bottom:6px;display:flex;gap:8px;width:100%}
+legend span{color:var(--mut);font-weight:500;font-size:14px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--btn);margin:0}
+.opt span{flex:1}
+.opt b{font-weight:500;color:var(--mut);white-space:nowrap}
+label.f{display:block;font-weight:600;margin:14px 0 4px;font-size:15px}
+label.f small{font-weight:400;color:var(--mut)}
+.in{width:100%;font-size:16px;min-height:46px;border:1px solid light-dark(#cdbcc6,#4a3d44);border-radius:12px;padding:0 12px;background:var(--bg)}
+.qty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.qty button{border:0;background:var(--card);width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.cta{display:flex;justify-content:center;gap:6px;width:100%;margin-top:16px;border:0;border-radius:14px;background:var(--btn);color:#fff;min-height:52px;font-weight:700;font-size:16px;align-items:center}
+.cta.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mut);font-size:14px}
+.line .qty{grid-column:1}
+.line .lp{grid-row:1;grid-column:2;font-weight:700;white-space:nowrap}
+.tot{margin-top:12px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0;font-variant-numeric:tabular-nums}
+.tot .g{font-weight:700;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.fine{font-size:13px;color:var(--mut);margin:6px 0 0}
+.err{color:light-dark(#b3261e,#ff8a80);font-weight:600;font-size:14px;min-height:1em;margin:8px 0 0}
+.steps{list-style:none;padding:0;margin:16px 0}
+.steps li{position:relative;padding:0 0 18px 36px;color:var(--mut)}
+.steps li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.steps li::after{content:"";position:absolute;left:11px;top:26px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{background:var(--leaf);border-color:var(--leaf)}
+.steps li.now{color:var(--ink);font-weight:700}
+.steps li.now::before{border-color:var(--sun);background:var(--sun)}
+.tip{background:light-dark(#fff4dc,#3a2c12);border-radius:14px;padding:12px 14px;font-size:15px}
+.tip button{border:0;background:none;padding:0;font-weight:700;color:var(--figt);text-decoration:underline}
+.kh{background:#1d1a1c;color:#fff;padding:16px}
+.kh h2{font-size:24px}
+.kh p{margin:4px 0 0;font-size:14px;opacity:.75}
+.kg{padding:8px 12px}
+.kg h3{font-size:18px;margin:12px 4px 8px;display:flex;gap:8px;align-items:center}
+.kg h3 span{font-family:Figtree,sans-serif;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.ko{border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.ko.prep{border-left-color:var(--btn)}.ko.ready{border-left-color:var(--leaf)}
+.ko header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ko header b{font-size:18px}
+.badge{font-size:13px;font-weight:600;background:var(--card);border-radius:999px;padding:2px 9px;margin-left:auto;white-space:nowrap}
+.ko ul{margin:8px 0;padding-left:18px}
+.ko li small{color:var(--mut)}
+.ko footer{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.ko footer button{border:0;border-radius:12px;background:var(--btn);color:#fff;font-weight:700;min-height:44px;padding:0 14px}
+.ko.ready footer button{background:var(--leaf);color:light-dark(#fff,#0f2a1d)}
+.empty{color:var(--mut);font-size:14px;margin:0 4px 8px}
+.kfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;font-size:14px;color:var(--mut)}
+.kfoot button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px}
+.rest h2{font-size:clamp(26px,3vw,34px);color:var(--figt);margin-top:36px}
+.calc{margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 18px}
+.ctl label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+.ctl input[type=range]{width:100%;accent-color:var(--btn);height:44px;margin:0}
+.ctl output{font-weight:700;color:var(--figt)}
+.cmp{margin-top:16px;display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) auto;gap:10px 12px;align-items:center}
+.cmp span{font-size:15px}
+.cmp .tr{height:22px;background:light-dark(#efe4ea,#2c2328);border-radius:6px;overflow:hidden}
+.cmp .tr i{display:block;height:100%;background:var(--btn);border-radius:6px;transition:width .3s}
+.cmp .tr i.s{background:var(--leaf)}
+.cmp b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.keep{font-size:18px;margin:18px 0 0}
+.keep strong{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,40px);color:var(--leaf);white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 24px;margin-top:14px}
+.how div{border-top:3px solid var(--fig);padding-top:10px}
+.how h3{font-size:19px}
+.how p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.contact{margin-top:36px;background:var(--fig);color:#fff;border-radius:20px;padding:22px}
+.contact h2{color:#fff;margin:0}
+.contact p{margin:8px 0 0}
+.contact a{color:#fff;font-weight:700}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "app" "rest"}.appcol{position:static;max-width:440px;width:100%;margin:20px auto 0}}
+@media(max-width:600px){.phone{border-width:6px;border-radius:26px;height:calc(100svh - 90px)}.cmp{grid-template-columns:minmax(0,1fr) auto}.cmp .tr{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<div class="strip"><span>Demo by Apex Systems. Little Fig Café is a sample café: menu and prices are made up, and no real orders or payments are taken.</span><a href="https://apexsystemsweb.com">Back to apexsystemsweb.com</a></div>
+<main class="wrap">
+<div class="head">
+<h1>Try the ordering app your café could have</h1>
+<p>Order something as a customer, then switch to Kitchen view to see it arrive and move it along. The customer's screen updates as you do.</p>
+</div>
+<div class="appcol">
+<div class="tabs" role="group" aria-label="Which screen to show"><button id="t-cust" aria-pressed="true">Customer view</button><button id="t-kit" aria-pressed="false">Kitchen view</button></div>
+<div class="phone" id="phone">
+<div class="scr" id="scr"></div>
+<button class="bar" id="bar" hidden></button>
+<div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+</div>
+</div>
+<div class="rest">
+<h2>What each order costs you</h2>
+<div class="calc">
+<div class="ctl">
+<div><label for="ov">Order value: <output id="ovo">$40</output></label><input type="range" id="ov" min="15" max="120" step="1" value="40"></div>
+<div><label for="wk">Delivery orders a week</label><input class="in" type="number" id="wk" min="0" max="2000" value="40" inputmode="numeric"></div>
+<div><label for="cm">Uber Eats commission</label><select class="in" id="cm"><option value="25">25%</option><option value="30" selected>30%</option></select></div>
+</div>
+<div class="cmp">
+<span id="l1">Uber Eats (30%)</span><div class="tr"><i id="b1"></i></div><b id="v1"></b>
+<span>Your own ordering (Square 2.2%)</span><div class="tr"><i class="s" id="b2"></i></div><b id="v2"></b>
+</div>
+<p class="keep">You keep <strong id="sv"></strong> more per order, about <strong id="sy"></strong> a year.</p>
+<p class="fine">Uber Eats commission depends on your plan; 25–30% is typical for delivery. Square's online card fee in Australia is 2.2%. With Uber Direct the customer pays the delivery fee at checkout, so it isn't counted here. Your website care plan isn't included in these sums.</p>
+</div>
+<h2>How it works</h2>
+<div class="how">
+<div><h3>Customers order from you</h3><p>From your website, Instagram or the order link on your Google profile, on any phone. No app to download.</p></div>
+<div><h3>They pay by card</h3><p>Payment goes through Square, straight into your Square account.</p></div>
+<div><h3>The order lands in your kitchen</h3><p>It shows on your Square screen with the customer's name, pickup time and notes.</p></div>
+<div><h3>Pickup or delivery</h3><p>They collect it, or an Uber driver delivers it through Uber Direct for a flat fee: $11.00 + $1.21 per km including GST, no commission.</p></div>
+</div>
+<div class="contact">
+<h2>Want this for your café?</h2>
+<p>Hudson, Apex Systems. Email <a href="mailto:hudson@apexsystemsweb.com">hudson@apexsystemsweb.com</a> or call <a href="tel:+61432973286">0432 973 286</a>.</p>
+<p>See packages and past work at <a href="https://apexsystemsweb.com">apexsystemsweb.com</a>.</p>
+</div>
+</div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2);
+const fee=km=>Math.round((11+1.21*km)*100)/100;
+const OPT={
+size:{n:'Size',one:true,o:[['Regular',0],['Large',.8]]},
+milk:{n:'Milk',one:true,o:[['Full cream',0],['Skim',0],['Oat',.8],['Almond',.8],['Soy',.6],['Lactose free',.6]]},
+cx:{n:'Extras',o:[['Extra shot',.6],['Decaf',0],['Vanilla syrup',.6],['Caramel syrup',.6]]},
+eggs:{n:'Eggs',one:true,o:[['Poached',0],['Fried',0],['Scrambled',0]]},
+bx:{n:'Add',o:[['Bacon',5],['Avocado',4.5],['Poached egg',3],['Halloumi',5],['Gluten-free bread',2]]},
+sauce:{n:'Sauce',one:true,o:[['Tomato relish',0],['BBQ sauce',0],['Aioli',0]]},
+side:{n:'Sides',o:[['Chips',5],['Side salad',4.5]]},
+oj:{n:'Size',one:true,o:[['Regular',0],['Large',2]]}
+};
+const CATS=[
+{id:'coffee',n:'Coffee',i:[
+['fw','Flat white',4.8,'Double shot, silky milk','cup',['size','milk','cx']],
+['lt','Latte',4.8,'Our house blend','cup',['size','milk','cx']],
+['cp','Cappuccino',4.8,'With chocolate dusting','cup',['size','milk','cx']],
+['lb','Long black',4.2,'Double shot over hot water','cup',['size','cx']],
+['ch','Chai latte',5.2,'Spiced, sweetened with honey','cup',['size','milk']],
+['il','Iced latte',6.5,'Over ice, with milk of your choice','glass',['milk','cx']]]},
+{id:'brekkie',n:'Breakfast',i:[
+['av','Smashed avo on sourdough',18.5,'Feta, lemon, chilli, dukkah','plate',['bx']],
+['bb','Big breakfast',24,'Eggs your way, bacon, mushrooms, hash brown, toast','plate',['eggs','bx']],
+['be','Bacon & egg roll',11.5,'Brioche bun, choice of sauce','toast',['sauce']],
+['bn','Banana bread',6.5,'Toasted, with whipped butter','toast',[]]]},
+{id:'lunch',n:'Lunch',i:[
+['sb','Chicken schnitzel burger',21,'Slaw, pickles, chipotle mayo','plate',['side']],
+['hs','Halloumi salad',19.5,'Roast pumpkin, rocket, pepitas, pomegranate','plate',['side']],
+['hc','Toasted ham & cheese',10.5,'Leg ham, swiss, tomato','toast',[]]]},
+{id:'sweet',n:'Cakes',i:[
+['ft','Fig & almond tart',7.5,'The house favourite','cake',[]],
+['ls','Lemon slice',6,'Zesty, with a shortbread base','cake',[]],
+['cc','Choc chip cookie',4,'Baked every morning','cake',[]]]},
+{id:'cold',n:'Cold drinks',i:[
+['oj','Fresh orange juice',7.5,'Squeezed to order','glass',['oj']],
+['ic','Iced chocolate',7.8,'With ice cream and cream','glass',[]],
+['sw','Sparkling water',4.5,'330 ml bottle','glass',[]]]}
+];
+const ITEMS={};
+CATS.forEach(c=>c.i.forEach(a=>{ITEMS[a[0]]={id:a[0],n:a[1],p:a[2],d:a[3],ic:a[4],opts:a[5]}}));
+const F='#4a1d3f',S='#f2a516',L='#2f6b4f',W='#fff';
+const ICON={
+cup:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 18h2.5a4.5 4.5 0 0 1 0 9H29" fill="none" stroke="${F}" stroke-width="2.6"/><path d="M8 15h22v9a10 10 0 0 1-10 10h-2A10 10 0 0 1 8 24z" fill="${F}"/><ellipse cx="19" cy="15" rx="11" ry="2.6" fill="#b9805a"/><path d="M15 11c-1.5-2 1.5-3 0-5M21 11c-1.5-2 1.5-3 0-5" fill="none" stroke="${S}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+glass:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 4l4 10" stroke="${L}" stroke-width="2.4" stroke-linecap="round"/><path d="M10 12h20l-3 23H13z" fill="${S}"/><path d="M10 12h20l-.8 6H10.8z" fill="${W}" opacity=".55"/><rect x="14" y="21" width="5" height="5" rx="1" fill="${W}" opacity=".6"/></svg>`,
+plate:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="15" fill="${W}" stroke="#e2d4dc" stroke-width="1.5"/><circle cx="20" cy="21" r="10" fill="#f6eef2"/><ellipse cx="16" cy="19" rx="5" ry="4.2" fill="${W}" stroke="#e8dbe2"/><circle cx="16" cy="19" r="2.2" fill="${S}"/><path d="M21 24c3-1 6 0 7 2-2 2-6 2-8 0z" fill="${L}"/></svg>`,
+toast:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 33V17a8 8 0 0 1 3-14h16a8 8 0 0 1 3 14v16z" fill="#c98b4e"/><path d="M12 31V16.5a5.5 5.5 0 0 1 2-10h12a5.5 5.5 0 0 1 2 10V31z" fill="#f3d39b"/></svg>`,
+cake:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30l26-12v12z" fill="#f3d39b"/><path d="M6 30l26-12v3L6 33z" fill="#c98b4e"/><path d="M6 33l26-12v12H6z" fill="#e8b97a"/><circle cx="26" cy="15" r="4" fill="${F}"/><path d="M26 11c1-3 4-3 5-2" fill="none" stroke="${L}" stroke-width="2"/></svg>`
+};
+const scr=$('#scr'),bar=$('#bar'),sheet=$('#sheet'),panel=$('#panel');
+let cart=[],mode='pickup',km=3,view='cust',lastId=null,cur=null,form={cname:'',cphone:'',addr:'',ptime:'ASAP'},openSheet=null;
+let store={orders:[],next:1043};
+const seed=()=>{const now=Date.now();store={next:1043,orders:[
+{id:'s1',num:1041,name:'Priya',mode:'pickup',when:'ASAP',fee:0,status:'new',at:now-4*6e4,lines:[{n:'Flat white',o:'Regular, Oat',q:2,p:5.6},{n:'Banana bread',o:'',q:1,p:6.5}]},
+{id:'s2',num:1042,name:'Tom',mode:'delivery',when:'ASAP',km:4,addr:'14 Station St',fee:fee(4),status:'prep',at:now-11*6e4,lines:[{n:'Big breakfast',o:'Scrambled',q:1,p:24},{n:'Latte',o:'Large, Full cream',q:1,p:5.6},{n:'Iced chocolate',o:'',q:1,p:7.8}]}]}};
+try{const s=JSON.parse(localStorage.getItem('lf-demo')||'null');if(s&&Array.isArray(s.orders)&&s.orders.length){store=s;lastId=s.lastId||null}}catch(e){}
+if(!store.orders.length)seed();
+const save=()=>{store.lastId=lastId;try{localStorage.setItem('lf-demo',JSON.stringify(store))}catch(e){}};
+const sub=ls=>ls.reduce((a,l)=>a+l.q*l.p,0);
+const count=()=>cart.reduce((a,l)=>a+l.q,0);
+const STAT={new:0,prep:1,ready:2,done:3};
+const stepNames=m=>m==='delivery'?['Order received','Being made','Driver on the way','Delivered']:['Order received','Being made','Ready to collect','Collected'];
+const timeFmt=d=>d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+const slots=()=>{const d=new Date();d.setSeconds(0,0);d.setMinutes(Math.ceil(d.getMinutes()/15)*15+15);const r=[];for(let k=0;k<6;k++){r.push(timeFmt(d));d.setMinutes(d.getMinutes()+15)}return r};
+
+const renderCust=()=>{
+const o=store.orders.find(x=>x.id===lastId);
+const trk=o?`<button class="trk" data-act="status">Your order #${o.num}: ${stepNames(o.mode)[STAT[o.status]]}<span>View</span></button>`:'';
+scr.innerHTML=`<div class="hero"><div><h2>Little Fig Café</h2><p>Order ahead · pickup in about 15 min</p><div class="seg" role="group" aria-label="Pickup or delivery"><button data-act="mode" data-m="pickup" aria-pressed="${mode==='pickup'}">Pickup</button><button data-act="mode" data-m="delivery" aria-pressed="${mode==='delivery'}">Delivery</button></div></div>
+<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="58" cy="90" rx="40" ry="6" fill="#000" opacity=".2"/><path d="M84 46h7a11 11 0 0 1 0 22h-8" fill="none" stroke="#fff" stroke-width="6"/><path d="M26 40h60v20a28 28 0 0 1-28 28h-4a28 28 0 0 1-28-28z" fill="#fff"/><path d="M26 40h12v20a28 28 0 0 0 20 27h-4a28 28 0 0 1-28-28z" fill="#e7d8e1"/><ellipse cx="56" cy="40" rx="30" ry="6" fill="#b9805a"/><path d="M46 30c-4-5 4-8 0-14M60 30c-4-5 4-8 0-14" fill="none" stroke="#f2a516" stroke-width="3" stroke-linecap="round"/><circle cx="98" cy="84" r="10" fill="#8a3f75"/><path d="M98 74c2-6 9-7 12-4-3 4-8 5-12 4z" fill="#86cfa9"/></svg></div>
+${trk}
+<nav class="chips" aria-label="Menu sections">${CATS.map((c,k)=>`<button data-act="jump" data-c="${c.id}"${k?'':' class="on"'}>${c.n}</button>`).join('')}</nav>
+${CATS.map(c=>`<section class="cat" id="cat-${c.id}"><h3>${c.n}</h3>${c.i.map(a=>{const it=ITEMS[a[0]];return`<button class="item" data-act="item" data-id="${it.id}"><span class="ic">${ICON[it.ic]}</span><span><b>${it.n}</b><small>${it.d}</small></span><span class="pr">${money(it.p)}<i aria-hidden="true">+</i></span></button>`}).join('')}</section>`).join('')}
+<p class="fine" style="padding:8px 16px">Sample menu and prices for this demo.</p>`;
+renderBar()};
+const renderBar=()=>{const n=count();bar.hidden=view!=='cust'||!n;bar.innerHTML=`<span>View order · ${n} item${n===1?'':'s'}</span><span>${money(sub(cart))}</span>`};
+
+const open=(kind,html)=>{openSheet=kind;panel.innerHTML=`<button class="x" data-act="close" aria-label="Close">×</button>`+html;sheet.classList.add('on')};
+const close=()=>{openSheet=null;sheet.classList.remove('on')};
+
+const itemSheet=()=>{const it=ITEMS[cur.id];
+open('item',`<div class="sh-h"><span class="ic big">${ICON[it.ic]}</span><div><h3>${it.n}</h3><p>${it.d}</p></div></div>
+${it.opts.map(g=>{const G=OPT[g];return`<fieldset><legend>${G.n}<span>${G.one?'Pick 1':'Optional'}</span></legend>${G.o.map((x,k)=>`<label class="opt"><input type="${G.one?'radio':'checkbox'}" name="g-${g}" value="${k}"${G.one&&!k?' checked':''}><span>${x[0]}</span><b>${x[1]?'+'+money(x[1]):''}</b></label>`).join('')}</fieldset>`}).join('')}
+<label class="f" for="inote">Note for the kitchen <small>(optional)</small></label><input class="in" id="inote" maxlength="80" placeholder="e.g. extra hot">
+<div class="row2"><div class="qty"><button data-act="iq" data-d="-1" aria-label="Less">−</button><span id="iq">${cur.q}</span><button data-act="iq" data-d="1" aria-label="More">+</button></div></div>
+<button class="cta" data-act="add">Add to order · <span id="ip"></span></button>`);
+updItem()};
+const readOpts=()=>{const it=ITEMS[cur.id];let p=it.p;const lab=[];
+it.opts.forEach(g=>panel.querySelectorAll(`input[name="g-${g}"]:checked`).forEach(e=>{const x=OPT[g].o[+e.value];p+=x[1];lab.push(x[0])}));
+return{p:Math.round(p*100)/100,o:lab.join(', ')}};
+const updItem=()=>{const r=readOpts();$('#ip').textContent=money(r.p*cur.q);$('#iq').textContent=cur.q};
+
+const cartSheet=()=>{const s=sub(cart),f=mode==='delivery'?fee(km):0;
+const sl=slots();
+open('cart',`<h3 style="font-size:26px">Your order</h3>
+${cart.length?cart.map((l,k)=>`<div class="line"><div><b>${esc(l.n)}</b>${l.o?`<small>${esc(l.o)}</small>`:''}${l.note?`<small>Note: ${esc(l.note)}</small>`:''}</div><span class="lp">${money(l.p*l.q)}</span><div class="qty"><button data-act="lq" data-k="${k}" data-d="-1" aria-label="One less">−</button><span>${l.q}</span><button data-act="lq" data-k="${k}" data-d="1" aria-label="One more">+</button></div></div>`).join(''):'<p class="empty">Your order is empty. Add something from the menu.</p>'}
+<div class="row2"><div class="seg cseg" role="group" aria-label="Pickup or delivery"><button data-act="mode" data-m="pickup" aria-pressed="${mode==='pickup'}">Pickup</button><button data-act="mode" data-m="delivery" aria-pressed="${mode==='delivery'}">Delivery</button></div></div>
+${mode==='pickup'?`<label class="f" for="ptime">Pickup time</label><select class="in" id="ptime"><option value="ASAP">ASAP (about 15 min)</option>${sl.map(t=>`<option${form.ptime===t?' selected':''}>${t}</option>`).join('')}</select>`
+:`<label class="f" for="addr">Delivery address</label><input class="in" id="addr" autocomplete="street-address" placeholder="Street address" value="${esc(form.addr)}">
+<label class="f" for="km">Distance from the café <small>(demo, a real site works this out)</small></label><select class="in" id="km">${[2,3,5,8,12].map(d=>`<option value="${d}"${d===km?' selected':''}>${d} km</option>`).join('')}</select>
+<p class="fine">Delivered by an Uber driver through Uber Direct: $11.00 + $1.21 per km.</p>`}
+<label class="f" for="cname">Your name</label><input class="in" id="cname" autocomplete="given-name" value="${esc(form.cname)}">
+<label class="f" for="cphone">Mobile <small>(for order updates)</small></label><input class="in" id="cphone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(form.cphone)}">
+<div class="tot"><div><span>Subtotal</span><span>${money(s)}</span></div>${f?`<div><span>Delivery (${km} km)</span><span>${money(f)}</span></div>`:''}<div class="g"><span>Total</span><span>${money(s+f)}</span></div></div>
+<p class="err" id="err" role="alert"></p>
+<button class="cta" data-act="place"${cart.length?'':' disabled'}>Pay ${money(s+f)} <small>(demo, no charge)</small></button>
+<p class="fine">On a real site this opens Square's secure card form. Nothing is charged here.</p>`)};
+
+const statusSheet=()=>{const o=store.orders.find(x=>x.id===lastId);if(!o)return close();
+const st=STAT[o.status],names=stepNames(o.mode);
+open('status',`<h3 style="font-size:26px">Order #${o.num}</h3><p style="margin:6px 0 0">Thanks, ${esc(o.name)}. ${o.mode==='delivery'?`Delivering to ${esc(o.addr)}.`:`Pickup ${o.when==='ASAP'?'in about 15 min':'at '+esc(o.when)}.`} Total ${money(sub(o.lines)+o.fee)}.</p>
+<ol class="steps">${names.map((n,k)=>`<li class="${k<st||st===3?'done':k===st?'now':''}">${n}</li>`).join('')}</ol>
+${st<3?`<div class="tip">Now switch to <button data-act="kitchen">Kitchen view</button> and move order #${o.num} along. This screen follows each step.</div>`:'<div class="tip">All done. Order again, or reset the demo from Kitchen view.</div>'}
+<button class="cta ghost" data-act="close">Back to menu</button>`)};
+
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'just now':m+' min ago'};
+const NEXT={new:['prep','Start making'],prep:['ready','Mark ready'],ready:['done','']};
+const renderKit=()=>{const g=[['new','New'],['prep','Being made'],['ready','Ready']];
+const done=store.orders.filter(o=>o.status==='done').length;
+scr.innerHTML=`<div class="kh"><h2>Kitchen screen</h2><p>Little Fig Café · paid orders appear here straight away</p></div>
+${g.map(([s,n])=>{const os=store.orders.filter(o=>o.status===s).sort((a,b)=>a.at-b.at);return`<div class="kg"><h3>${n} <span>${os.length}</span></h3>${os.length?os.map(o=>`<article class="ko ${s}"><header><b>#${o.num}</b><span>${esc(o.name)}</span><span class="badge">${o.mode==='delivery'?`Delivery · ${o.km} km`:`Pickup · ${esc(o.when)}`}</span></header>
+<ul>${o.lines.map(l=>`<li>${l.q}× ${esc(l.n)}${l.o?` <small>${esc(l.o)}</small>`:''}${l.note?` <small>· ${esc(l.note)}</small>`:''}</li>`).join('')}</ul>
+<footer><span>Placed ${ago(o.at)} · ${money(sub(o.lines)+o.fee)}</span><button data-act="adv" data-id="${esc(o.id)}">${s==='ready'?(o.mode==='delivery'?'Handed to driver':'Collected'):NEXT[s][1]}</button></footer></article>`).join(''):'<p class="empty">Nothing here.</p>'}</div>`}).join('')}
+<div class="kfoot"><span>Completed: ${done}</span><button data-act="reset">Reset demo</button></div>`;
+renderBar()};
+
+const render=()=>{view==='cust'?renderCust():renderKit();$('#t-cust').setAttribute('aria-pressed',view==='cust');$('#t-kit').setAttribute('aria-pressed',view==='kit')};
+const setView=v=>{view=v;close();scr.scrollTop=0;render()};
+$('#t-cust').addEventListener('click',()=>setView('cust'));
+$('#t-kit').addEventListener('click',()=>setView('kit'));
+bar.addEventListener('click',cartSheet);
+
+document.getElementById('phone').addEventListener('click',e=>{
+if(e.target===sheet)return close();
+const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+if(a==='close')close();
+else if(a==='item'){cur={id:b.dataset.id,q:1};itemSheet()}
+else if(a==='iq'){cur.q=Math.max(1,Math.min(20,cur.q+ +b.dataset.d));updItem()}
+else if(a==='add'){const r=readOpts(),note=($('#inote').value||'').trim(),it=ITEMS[cur.id];
+const ex=cart.find(l=>l.id===it.id&&l.o===r.o&&l.note===note);
+if(ex)ex.q+=cur.q;else cart.push({id:it.id,n:it.n,o:r.o,note,p:r.p,q:cur.q});close();renderBar()}
+else if(a==='mode'){mode=b.dataset.m;if(openSheet==='cart')cartSheet();if(view==='cust'){const y=scr.scrollTop;renderCust();scr.scrollTop=y}}
+else if(a==='lq'){const l=cart[+b.dataset.k];l.q+= +b.dataset.d;if(l.q<1)cart.splice(+b.dataset.k,1);cartSheet();renderBar()}
+else if(a==='jump'){const t=document.getElementById('cat-'+b.dataset.c);scr.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));scr.scrollTo({top:t.offsetTop-56,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+else if(a==='place'){const err=$('#err');
+if(!form.cname.trim()){err.textContent='Add your name so the café knows whose order it is.';return}
+if(mode==='delivery'&&!form.addr.trim()){err.textContent='Add a delivery address.';return}
+const o={id:'o'+Date.now(),num:store.next++,name:form.cname.trim().slice(0,40),mode,when:mode==='pickup'?form.ptime:'ASAP',km:mode==='delivery'?km:0,addr:form.addr.trim().slice(0,80),fee:mode==='delivery'?fee(km):0,status:'new',at:Date.now(),lines:cart.map(l=>({n:l.n,o:l.o,note:l.note,q:l.q,p:l.p}))};
+store.orders.push(o);lastId=o.id;cart=[];save();renderCust();statusSheet()}
+else if(a==='status')statusSheet();
+else if(a==='kitchen')setView('kit');
+else if(a==='adv'){const o=store.orders.find(x=>x.id===b.dataset.id);if(o){o.status=NEXT[o.status][0];save();const y=scr.scrollTop;renderKit();scr.scrollTop=y}}
+else if(a==='reset'){seed();lastId=null;cart=[];save();renderKit()}
+});
+panel.addEventListener('input',e=>{const t=e.target;if(t.id in form)form[t.id]=t.value;if(openSheet==='item')updItem()});
+panel.addEventListener('change',e=>{const t=e.target;if(t.id==='km'){km=+t.value;cartSheet()}else if(t.id==='ptime')form.ptime=t.value;else if(openSheet==='item')updItem()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openSheet)close()});
+setInterval(()=>{if(view==='kit'&&!openSheet){const y=scr.scrollTop;renderKit();scr.scrollTop=y}},30000);
+
+const ov=$('#ov'),wk=$('#wk'),cm=$('#cm');
+const calc=()=>{const v=+ov.value,c=+cm.value/100,n=Math.max(0,+wk.value||0);const u=v*c,q=v*.022;
+$('#ovo').textContent='$'+v;$('#l1').textContent=`Uber Eats (${cm.value}%)`;
+$('#v1').textContent=money(u);$('#v2').textContent=money(q);
+$('#b1').style.width='100%';$('#b2').style.width=(q/u*100)+'%';
+$('#sv').textContent=money(u-q);$('#sy').textContent='$'+Math.round((u-q)*n*52).toLocaleString('en-AU')};
+[ov,wk,cm].forEach(x=>x.addEventListener('input',calc));
+calc();render();
+}
+</script>
+</body>
+</html>
