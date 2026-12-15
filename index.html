@@ -4,428 +4,644 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apex Systems</title>
-<meta name="description" content="Apex Systems builds websites and simple automations for cafés, restaurants and small businesses in Australia.">
+<meta name="description" content="Apex Systems builds websites, commission-free online ordering and simple automations for cafés and restaurants in Australia.">
 <link rel="icon" href="mark-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday business explainer: plain, confident, specific
-   IDEA the logo itself: sharp white lines on black, with green lighting up what you can press
-   PICTURE a laptop + phone showing a café site, wired to three automation cards
-   COLOUR black ground, white ink (from the logo), neon green #39ff14 for everything clickable
-   TYPE Hanken Grotesk throughout, weight contrast does the work
-   LAYOUT title across the top, drawing full width beneath; sections as banded rows */
-:root{color-scheme:dark;--bg:#000000;--ink:#ffffff;--soft:#a9a9a9;--con:#0e0e0e;--con2:#070707;--line:#262626;--y:#39ff14;--yk:#000000;--card:#111111}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-img,svg{max-width:100%}
+/* Apex Systems. Black ground, off-white ink, neon green for anything you can press.
+   Motion: pinned scroll scenes (wordmark mask hero, sliding section titles, sideways work gallery),
+   a drifting particle field and staggered reveals. All of it switches off under prefers-reduced-motion. */
+:root{--bg:#000;--ink:#f3f3ee;--soft:#a3a3a3;--line:#232323;--g:#39ff14;--g2:#00e5a0;--card:#0b0b0b;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.con{background:var(--con)}
-.con2{background:var(--con2)}
-h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,60px);font-weight:800}
-h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
-h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
-p{margin:0 0 1em}
-.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:44ch}
-.muted{color:var(--soft)}
-.nowrap{white-space:nowrap}
-/* nav */
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
-.logo img{display:block;height:40px;width:auto}
-.flogo{display:block;height:34px;width:auto;margin-bottom:6px}
-.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-weight:500;font-size:15px}
-.links a{text-decoration:none;padding:8px 0}
-.links a:hover{color:var(--y)}
-.btn:hover{filter:brightness(1.08)}
-.btn:not(.y):hover{border-color:var(--y);color:var(--y)}
-.site:hover .u{color:var(--y)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
-.btn.y{background:var(--y);color:var(--yk);border-color:var(--y);box-shadow:0 0 18px color-mix(in srgb,var(--y) 45%,transparent)}
-.btn:focus-visible,.links a:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-/* hero */
-.hero{padding-bottom:0}
-.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.facts div{padding:14px 14px 4px 0}
-.facts strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.facts span{font-size:14px;color:var(--soft)}
-.stage{margin-top:clamp(28px,4vw,48px);background:var(--con);border-radius:14px 14px 0 0;position:relative}
-.stage svg{display:block;width:100%;height:auto}
-svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
-/* sections */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
-.head p{margin:0}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.step{padding:22px 22px 8px 0;border-top:2px solid var(--ink);position:relative}
-.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:14px}
-.step:first-child .n{background:var(--y);color:var(--yk)}
-.step h3{margin-bottom:8px}
-.step .t{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
-.step p{font-size:16px;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.autos{display:grid;gap:12px}
-.auto{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.auto svg{grid-row:span 2;width:44px;height:44px}
-.auto h3{font-size:18px}
-.auto p{margin:0;font-size:15.5px;color:var(--soft)}
-.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.flow h3{margin-bottom:6px}
-.flow ol{list-style:none;margin:18px 0 0;padding:0;position:relative}
-.flow li{position:relative;padding:0 0 22px 46px}
-.flow li:last-child{padding-bottom:0}
-.flow li::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--line)}
-.flow li:last-child::before{display:none}
-.flow .dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:8px;background:#000;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
-.flow li.hot .dot{background:var(--y);color:var(--yk)}
-.flow b{display:block;font-size:16px}
-.flow span{font-size:15px;color:var(--soft)}
-.flow .tm{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+.wrap{width:min(1240px,100% - var(--pad)*2);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-family:inherit;font-weight:800;font-size:13px;line-height:1;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--g);background:var(--g);color:#000;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background:#fff;border-color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#000}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);pointer-events:none;transition:background .4s}
+.hdr>*{pointer-events:auto}
+.hdr.solid{background:linear-gradient(#000d,#0000)}
+.logo img{height:34px;width:auto}
+.hdr-r{display:flex;align-items:center;gap:28px}
+.tel{font-weight:700;text-decoration:none;font-size:16px;display:flex;gap:9px;align-items:center}
+.tel:hover{color:var(--g)}
+.tel svg{width:16px;height:16px}
+.burger{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-content:center;gap:6px;padding:0;position:relative;z-index:61}
+.burger i{display:block;height:2px;background:var(--ink);transition:transform .4s,width .4s,background .4s;margin-left:auto}
+.burger i:nth-child(1){width:26px}.burger i:nth-child(2){width:18px}.burger i:nth-child(3){width:26px}
+.burger:hover i{width:26px}
+body.menu-open .hdr{z-index:70;background:none}
+body.menu-open .tel{color:#000}
+body.menu-open .burger i{background:#000}
+body.menu-open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open .burger i:nth-child(2){transform:scaleX(0)}
+body.menu-open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mouse{position:fixed;left:var(--pad);bottom:26px;z-index:40;width:22px;height:34px;border:2px solid var(--ink);border-radius:12px;transition:opacity .4s}
+.mouse:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+body.scrolled .mouse{opacity:0}
+
+/* full screen menu */
+.menu{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);visibility:hidden;pointer-events:none}
+.menu .l,.menu .r{transition:transform .8s cubic-bezier(.77,0,.18,1)}
+.menu .l{background:#050505;transform:translateY(-100%);padding:110px var(--pad) 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:26px}
+.menu .r{background:var(--g);color:#000;transform:translateY(100%);padding:110px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between}
+body.menu-open .menu{visibility:visible;pointer-events:auto}
+body.menu-open .menu .l,body.menu-open .menu .r{transform:none}
+.menu nav a{display:block;font-weight:900;font-size:clamp(40px,6vw,84px);line-height:1.05;letter-spacing:-.03em;text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s,padding .3s}
+body.menu-open .menu nav a{opacity:1;transform:none}
+.menu nav a:hover{padding-left:18px}
+.menu .lab{color:var(--g);font-weight:800;font-size:15px;letter-spacing:.04em}
+.clock{display:flex;align-items:center;gap:18px}
+.clock svg{width:66px;height:66px;flex:none}
+.clock b{display:block;font-size:17px}
+.clock span{color:var(--soft);font-size:14px}
+.menu .ct a{display:block;text-decoration:none;font-weight:700;color:var(--soft)}
+.menu .ct a:hover{color:var(--g)}
+.menu .mfoot{display:flex;flex-wrap:wrap;gap:12px 40px;font-weight:800;font-size:15px}
+.menu .mfoot a{text-decoration:none;border-bottom:2px solid #000}
+
+/* hero: pinned wordmark mask */
+.hero{height:420vh;position:relative}
+.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#000}
+.scene{position:absolute;inset:0;overflow:hidden;background:#021a0c}
+.scene .b{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;animation:float 18s ease-in-out infinite alternate}
+.scene .b1{width:70vmax;height:70vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle,#39ff14 0,#0f7a2e 45%,transparent 70%)}
+.scene .b2{width:60vmax;height:60vmax;right:-20vmax;top:-5vmax;background:radial-gradient(circle,#00e5a0 0,#036b55 45%,transparent 70%);animation-duration:22s;animation-delay:-6s}
+.scene .b3{width:55vmax;height:55vmax;left:20vw;bottom:-30vmax;background:radial-gradient(circle,#2fd4ff 0,#0b4a6b 45%,transparent 70%);animation-duration:26s;animation-delay:-12s}
+.scene .b4{width:30vmax;height:30vmax;left:45vw;top:20vh;background:radial-gradient(circle,#f6ffde 0,#8cff6a 35%,transparent 70%);animation-duration:15s;animation-delay:-3s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.92)}}
+.scene .grid{position:absolute;inset:-2px;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%)}
+.scene .tri{position:absolute;left:50%;top:50%;width:min(70vmin,700px);transform:translate(-50%,-52%);opacity:.5}
+.frame{position:absolute;inset:0;border:0 solid #000;pointer-events:none;z-index:3}
+.mask,.fill{position:absolute;inset:0;width:100%;height:100%}
+.mask{mix-blend-mode:multiply;z-index:2}
+.fill{z-index:4;pointer-events:none}
+.hero text{font-family:"Hanken Grotesk",sans-serif;font-weight:900;letter-spacing:-.04em}
+.hero .sub{position:absolute;left:0;right:0;z-index:5;text-align:center;font-weight:800;letter-spacing:.62em;text-indent:.62em;font-size:clamp(14px,2.2vw,30px);opacity:0}
+.hero .tag{position:absolute;left:0;right:0;bottom:12vh;z-index:5;text-align:center;color:var(--soft);font-size:clamp(15px,1.4vw,19px);opacity:0;padding:0 24px}
+.hero .hint{position:absolute;left:0;right:0;bottom:9vh;z-index:5;text-align:center;font-weight:800;letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+
+/* particles + headline */
+.intro{position:relative;min-height:110vh;display:flex;align-items:center;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.intro .wrap{position:relative;z-index:2}
+.big{font-size:clamp(46px,8.4vw,128px);font-weight:900;letter-spacing:-.035em;line-height:.98;color:#dcdcd6;max-width:12ch}
+.big em{font-style:normal;color:var(--g)}
+.intro p.lead{margin:30px 0 36px;color:var(--soft);font-size:clamp(17px,1.5vw,21px);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* split-word reveal */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.split.in .w>span{transform:none}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* sliding giant titles */
+.giant{font-size:clamp(64px,13vw,210px);font-weight:900;letter-spacing:-.045em;line-height:.9;white-space:nowrap;will-change:transform;color:#e2e2dc}
+
+/* services */
+.svc{position:relative;padding:22vh 0 16vh;overflow:hidden}
+.svc .bg{position:absolute;inset:-10% 0;z-index:-1;background:radial-gradient(ellipse 70% 55% at 50% 40%,#0c4a22 0,#04210f 45%,#000 80%);will-change:transform}
+.svc .bg:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#39ff1430 1.5px,transparent 1.6px);background-size:28px 28px;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.svc .bg:after{content:"";position:absolute;left:50%;top:38%;width:60vmin;height:60vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#39ff1455,transparent 65%);filter:blur(30px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4;transform:translate(-50%,-50%) scale(1.2)}}
+.svc .giant{margin:0 0 6vh;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{background:var(--card);padding:30px 24px 14px;border-top:3px solid transparent;transition:border-color .35s,transform .35s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--g);transform:translateY(-6px)}
+.card .ic{width:40px;height:40px;color:var(--g);margin-bottom:26px}
+.card h3{font-size:26px;margin-bottom:16px}
+.card>p{color:var(--soft);font-size:15px;min-height:4.8em;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.card ul{list-style:none;margin:6px 0 0;padding:0}
+.card li{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.card li:last-child{border:0}
+.card li:after{content:"›";color:var(--g);font-weight:900;font-size:20px;line-height:.8}
+
+/* work: sideways gallery */
+.work{position:relative;height:330vh}
+.work .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:4vh}
+.work .giant{padding-left:var(--pad)}
+.track{display:flex;gap:clamp(20px,3vw,48px);padding-left:30vw;will-change:transform}
+.wk{flex:none;width:clamp(280px,32vw,470px);aspect-ratio:4/5;position:relative;overflow:hidden;text-decoration:none;background:#111;display:block;container-type:inline-size}
+.wk img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.wk:hover img{transform:scale(1.07)}
+.wk .ov{position:absolute;inset:0;background:linear-gradient(transparent 25%,#000c 55%,#000 85%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.wk .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-weight:800;margin-bottom:10px}
+.wk h3{font-size:clamp(26px,2.6vw,38px);margin-bottom:10px}
+.wk p{color:#cfcfc9;font-size:15px;max-width:34ch}
+.wk .go{margin-top:16px;font-weight:800;font-size:14px;display:inline-flex;gap:8px}
+.wk:hover .go{color:var(--g)}
+.wk.demo{background:linear-gradient(160deg,#39ff14,#00b86b)}
+.wk.demo .ov{background:none;color:#000}
+.wk.demo .k,.wk.demo p,.wk.demo:hover .go{color:#000}
+.phone{position:absolute;left:50%;top:5%;width:36%;aspect-ratio:9/17;transform:translateX(-50%) rotate(-6deg);background:#0b0b0b;border-radius:28px;padding:10px;box-shadow:0 30px 60px #0006;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.wk.demo:hover .phone{transform:translateX(-50%) rotate(0) translateY(-8px)}
+.phone .s{height:100%;border-radius:20px;background:#f6f3ec;color:#111;padding:3.2cqw 2.6cqw;font-size:2.2cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.phone .s b{font-size:2.9cqw}
+.phone .it{display:flex;justify-content:space-between;gap:4px;background:#fff;border-radius:1.8cqw;padding:1.5cqw 1.8cqw;font-weight:700}
+.phone .bt{margin-top:auto;background:#111;color:#fff;border-radius:999px;padding:1.8cqw;text-align:center;font-weight:800}
+.wk.next{background:#0b0b0b;border:2px dashed #333}
+.wk.next .ov{background:none;justify-content:center;align-items:flex-start}
+.wk.next h3{font-size:clamp(34px,3.6vw,54px)}
+.wk.next:hover{border-color:var(--g)}
+
+/* margins: white stat card + tools grid */
+.marg{padding:18vh 0 14vh}
+.marg .ttl{text-align:center;font-size:clamp(36px,5.4vw,80px);font-weight:900;letter-spacing:-.03em;color:#cfcfc9;margin-bottom:10vh}
+.marg .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,90px);align-items:center}
+.stat{background:#f3f3ee;color:#000;padding:clamp(28px,4vw,48px)}
+.stat .k{color:#0a8f2a;font-weight:800;font-size:15px}
+.stat .n{font-size:clamp(70px,9vw,128px);font-weight:900;letter-spacing:-.05em;line-height:1;margin:6px 0 8px}
+.stat h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:14px}
+.stat p{color:#444;font-size:15px;margin-bottom:22px}
+.stat a{font-weight:800;text-decoration:none;border-bottom:2px solid #0a8f2a;padding-bottom:3px;font-size:15px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 20px}
+.tools span{font-weight:800;font-size:clamp(16px,1.6vw,22px);letter-spacing:-.01em;color:#8a8a85;text-align:center;transition:color .3s,transform .3s}
+.tools span:hover{color:var(--g);transform:scale(1.06)}
+.calc{margin-top:12vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.calc div{padding:30px 24px 0 0}
+.calc b{display:block;font-size:clamp(34px,4vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.calc .hi{color:var(--g)}
+.calc div>span{color:var(--soft);font-size:15px}
+
+/* steps */
+.sec{padding:16vh 0}
+.sec .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:8vh;flex-wrap:wrap}
+.sec .head p{color:var(--soft);max-width:40ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.step{border-top:2px solid var(--line);padding:26px 18px 0 0;position:relative}
+.step:before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--g);transition:width 1.4s cubic-bezier(.2,.9,.2,1) .3s}
+.step.in:before{width:100%}
+.step .n{font-size:64px;font-weight:900;letter-spacing:-.05em;line-height:1;color:#2a2a2a;transition:color 1s .6s}
+.step.in .n{color:var(--g)}
+.step .t{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:16px 0 8px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{color:var(--soft);font-size:15px}
+
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
-.plan.pop{border:2px solid var(--y);box-shadow:0 0 0 1px var(--y),0 0 28px color-mix(in srgb,var(--y) 30%,transparent)}
-.tag{align-self:flex-start;background:var(--y);color:var(--yk);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
-.price{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1;margin:10px 0 4px;white-space:nowrap}
-.price small{font-size:15px;font-weight:600;color:var(--soft);letter-spacing:0}
-.plan ul{margin:14px 0 0;padding:0;list-style:none;font-size:15.5px}
-.plan li{padding:7px 0 7px 26px;border-top:1px solid var(--line);position:relative}
-.plan li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:7px;border-left:2.5px solid var(--y);border-bottom:2.5px solid var(--y);transform:rotate(-45deg)}
-.care{margin-top:28px;border-top:2px solid var(--ink)}
-.care .row{display:grid;grid-template-columns:minmax(0,12em) auto minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.care .row b{font-size:18px}
-.care .row .p{font-weight:800;font-size:20px;white-space:nowrap}
-.care .row span{color:var(--soft);font-size:15.5px}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-/* work */
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.site{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.site:hover{border-color:var(--y)}
-.site .shot{aspect-ratio:16/9;display:block;width:100%;height:auto;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#0e0e0e;border-bottom:1px solid var(--line)}
-.bar i{width:8px;height:8px;border-radius:50%;background:#3a3a3a}
-.bar em{font-style:normal;font-size:12px;color:var(--soft);margin:0 auto;background:#1a1a1a;border-radius:999px;padding:2px 14px}
-.site div{padding:18px 20px}
-.site h3{margin-bottom:4px}
-.site p{margin:0;font-size:15.5px;color:var(--soft)}
-.site .u{font-weight:700;font-size:14px;margin-top:8px;display:block;color:var(--y)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plan{background:var(--card);padding:34px 28px;border:1px solid var(--line);position:relative;transition:transform .35s,border-color .35s}
+.plan:hover{transform:translateY(-6px);border-color:#3a3a3a}
+.plan.pop{border-color:var(--g)}
+.plan .badge{position:absolute;top:-1px;right:24px;background:var(--g);color:#000;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px}
+.plan h3{font-size:26px}
+.plan .pr{font-size:44px;font-weight:900;letter-spacing:-.03em;margin:14px 0 4px}
+.plan .pr small{font-size:16px;font-weight:600;color:var(--soft);margin-right:6px;letter-spacing:0}
+.plan>p{color:var(--soft);font-size:15px;margin-bottom:20px}
+.plan ul{list-style:none;padding:0;margin:0;font-size:15px}
+.plan li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:17px;width:10px;height:6px;border-left:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(-45deg)}
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.care div{border:1px solid var(--line);padding:24px 28px}
+.care b{font-size:19px}
+.care b span{color:var(--g);margin-left:8px}
+.care p{color:var(--soft);font-size:14px;margin-top:6px}
+.small{color:var(--soft);font-size:14px;margin-top:26px;max-width:80ch}
+
 /* faq */
-.faq details{border-top:1px solid var(--line);padding:4px 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:14px 40px 14px 0;position:relative;min-height:44px}
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:26px 0;font-weight:800;font-size:clamp(19px,1.8vw,24px)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:26px;font-weight:500;color:var(--y)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{color:var(--soft);max-width:68ch}
-/* contact */
-.cta{background:#ffffff;color:#000000}
-.cta .btn.y{box-shadow:none;border-color:#000}
-.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:center}
-.cta .lead{color:#3d3d3d}
-.card2{background:#000;color:#fff;border-radius:14px;padding:24px}
-.card2 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
-.card2 dt{font-size:14px;color:var(--soft);font-weight:600}
-.card2 dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.card2 .btn{margin-top:18px;width:100%}
-.card2 .btn.ghost{margin-top:10px;border-color:#fff;color:#fff}
-.card2 .btn.ghost:hover{border-color:var(--y);color:var(--y)}
-.card2 dd a{text-decoration:none}
-.card2 dd a:hover{color:var(--y)}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}.plan.pop{order:-1}}
-@media (max-width:720px){.htop,.head,.two,.cta .wrap{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:minmax(0,1fr)}.links{display:none}.care .row{grid-template-columns:minmax(0,1fr) auto}.care .row span{grid-column:1/-1}}
-@media (max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:22px}}
-@media (prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,100%{opacity:.35}50%{opacity:1}}}
+.faq summary:after{content:"+";color:var(--g);font-size:30px;line-height:.8;transition:transform .35s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{color:var(--soft);padding:0 0 26px;max-width:70ch}
+
+/* prefooter */
+.pre{padding:14vh 0 0;overflow:hidden;border-top:1px solid var(--line)}
+.marq{display:flex;white-space:nowrap;font-size:clamp(60px,11vw,180px);font-weight:900;letter-spacing:-.045em;line-height:1.1}
+.marq div{flex:none;padding-right:.4em;animation:marq 26s linear infinite}
+.marq span{color:transparent;-webkit-text-stroke:2px #3a3a3a}
+.marq em{font-style:normal;color:var(--g)}
+@keyframes marq{to{transform:translateX(-100%)}}
+.pre .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:40px;padding:10vh 0 8vh}
+.pre h3{font-size:15px;color:var(--g);letter-spacing:.06em;margin-bottom:16px}
+.pre .row a{text-decoration:none;font-weight:700;font-size:20px;display:block}
+.pre .row a:hover{color:var(--g)}
+.pre .row p{color:var(--soft)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+
+/* responsive */
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.plans,.care{grid-template-columns:minmax(0,1fr)}.plan.pop{order:-1}.marg .row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .tel span{display:none}
+  .menu{grid-template-columns:minmax(0,1fr)}.menu .l{display:none}
+  .cards,.steps{grid-template-columns:minmax(0,1fr)}
+  .card>p{min-height:0}
+  .work{height:auto}.work .pin{position:static;height:auto;padding:14vh 0}
+  .track{flex-direction:column;padding:0 var(--pad);transform:none!important}
+  .wk{width:100%}
+  .work .giant{transform:none!important}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc,.pre .row{grid-template-columns:minmax(0,1fr)}
+  .mouse{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv,.split .w>span{opacity:1;transform:none}
+  .hero{height:100vh}
+}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Apex Systems home"><img src="logo-white.png" alt="Apex Systems" width="132" height="46"></a>
-    <div class="links">
-      <a href="#how">How it works</a>
-      <a href="#automations">Automations</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#work">Our work</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a class="btn y" href="#contact">Get in touch</a>
-  </div>
-</nav>
 
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div class="htop">
-      <div>
-        <h1>Websites and automations for cafés, restaurants and small businesses</h1>
-        <p class="lead" style="margin-top:18px">Apex Systems builds you a proper website, connects it to the tools you already use, and sets up small automations that save you time every week. You deal with one person from start to finish.</p>
-        <div class="hcta">
-          <a class="btn y" href="#contact">Book a free demo</a>
-          <a class="btn" href="#how">See what's involved</a>
-        </div>
-      </div>
-      <div class="facts" aria-label="At a glance">
-        <div><strong>~2 weeks</strong><span>from sign-off to launch</span></div>
-        <div><strong>50%</strong><span>deposit, rest on launch</span></div>
-        <div><strong>Free</strong><span>demo before you pay</span></div>
-      </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <svg viewBox="0 0 1200 430" role="img">
-        <defs>
-          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b29"/><stop offset="1" stop-color="#151514"/></linearGradient>
-          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efe6"/><stop offset="1" stop-color="#e2dccf"/></linearGradient>
-          <g id="chk"><circle r="11" fill="#39ff14"/><path d="M-5 0l3.5 3.5L5.5-4" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-        </defs>
-        <!-- floor shadow -->
-        <ellipse cx="470" cy="420" rx="380" ry="16" fill="#39ff14" opacity=".08"/>
-        <!-- laptop -->
-        <rect x="150" y="40" width="640" height="370" rx="18" fill="url(#scr)" stroke="#3a3a3a" stroke-width="2"/>
-        <rect x="168" y="58" width="604" height="334" rx="6" fill="url(#sky)"/>
-        <!-- browser bar -->
-        <rect x="168" y="58" width="604" height="30" rx="6" fill="#ffffff"/>
-        <circle cx="186" cy="73" r="5" fill="#d8d8d4"/><circle cx="202" cy="73" r="5" fill="#d8d8d4"/><circle cx="218" cy="73" r="5" fill="#d8d8d4"/>
-        <rect x="250" y="64" width="300" height="18" rx="9" fill="#ececea"/>
-        <text x="266" y="77" font-size="11" fill="#55554f">yourcafe.com.au</text>
-        <!-- site nav -->
-        <text x="192" y="118" font-size="16" font-weight="800" fill="#111">Harbour Street Café</text>
-        <text x="520" y="117" font-size="12" fill="#55554f">Menu</text><text x="566" y="117" font-size="12" fill="#55554f">Hours</text><text x="614" y="117" font-size="12" fill="#55554f">Find us</text>
-        <rect x="676" y="102" width="78" height="24" rx="12" fill="#111"/><text x="715" y="118" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Order now</text>
-        <!-- hero image block -->
-        <rect x="192" y="140" width="250" height="150" rx="10" fill="#c9b79c"/>
-        <circle cx="317" cy="232" r="52" fill="#f6f2ea"/><circle cx="317" cy="232" r="38" fill="#7a4e2d"/><circle cx="317" cy="232" r="38" fill="none" stroke="#a87048" stroke-width="3" stroke-dasharray="4 8"/>
-        <ellipse cx="317" cy="294" rx="70" ry="6" fill="#000" opacity=".12"/>
-        <text x="462" y="166" font-size="22" font-weight="800" fill="#111">Good coffee,</text>
-        <text x="462" y="192" font-size="22" font-weight="800" fill="#111">all-day breakfast</text>
-        <rect x="462" y="208" width="210" height="8" rx="4" fill="#cfc8ba"/><rect x="462" y="224" width="170" height="8" rx="4" fill="#cfc8ba"/>
-        <rect x="462" y="248" width="104" height="30" rx="8" fill="#39ff14"/><text x="514" y="268" font-size="12" font-weight="800" fill="#111" text-anchor="middle">Book a table</text>
-        <rect x="574" y="248" width="94" height="30" rx="8" fill="none" stroke="#111" stroke-width="1.5"/><text x="621" y="268" font-size="12" font-weight="700" fill="#111" text-anchor="middle">View menu</text>
-        <!-- menu rows -->
-        <rect x="192" y="308" width="562" height="70" rx="10" fill="#ffffff"/>
-        <text x="208" y="332" font-size="12" font-weight="800" fill="#111">Smashed avo</text><text x="400" y="332" font-size="12" fill="#55554f">$19</text>
-        <text x="208" y="352" font-size="12" font-weight="800" fill="#111">Big breakfast</text><text x="400" y="352" font-size="12" fill="#55554f">$24</text>
-        <text x="460" y="332" font-size="12" font-weight="800" fill="#111">Flat white</text><text x="640" y="332" font-size="12" fill="#55554f">$5</text>
-        <text x="460" y="352" font-size="12" font-weight="800" fill="#111">Iced latte</text><text x="640" y="352" font-size="12" fill="#55554f">$6.5</text>
-        <rect x="208" y="362" width="44" height="6" rx="3" fill="#e5e0d6"/>
-        <!-- phone -->
-        <rect x="700" y="150" width="150" height="270" rx="22" fill="#111" stroke="#3a3a3a" stroke-width="2"/>
-        <rect x="709" y="160" width="132" height="250" rx="15" fill="#ffffff"/>
-        <rect x="752" y="166" width="46" height="8" rx="4" fill="#111"/>
-        <text x="721" y="196" font-size="11" font-weight="800" fill="#111">Harbour Street</text>
-        <rect x="721" y="206" width="108" height="70" rx="8" fill="#c9b79c"/><circle cx="775" cy="241" r="22" fill="#7a4e2d"/>
-        <rect x="721" y="286" width="108" height="26" rx="7" fill="#39ff14"/><text x="775" y="303" font-size="11" font-weight="800" fill="#111" text-anchor="middle">Order pickup</text>
-        <rect x="721" y="320" width="90" height="6" rx="3" fill="#e5e0d6"/><rect x="721" y="334" width="70" height="6" rx="3" fill="#e5e0d6"/>
-        <rect x="721" y="352" width="108" height="40" rx="7" fill="#f4f4f2"/><text x="730" y="370" font-size="9.5" font-weight="700" fill="#111">Open today</text><text x="730" y="384" font-size="9.5" fill="#55554f">7am – 3pm</text>
-        <!-- wires -->
-        <g fill="none" stroke="#39ff14" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round" class="pulse">
-          <path d="M850 220 C 900 220, 900 92, 950 92"/>
-          <path d="M850 270 C 905 270, 905 214, 950 214"/>
-          <path d="M850 330 C 900 330, 900 336, 950 336"/>
-        </g>
-        <!-- automation cards -->
-        <g font-size="14">
-          <rect x="950" y="52" width="226" height="82" rx="12" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
-          <use href="#chk" x="976" y="80"/>
-          <text x="996" y="85" font-weight="800" fill="#111">Order comes in</text>
-          <text x="976" y="112" font-size="12.5" fill="#55554f">Kitchen + customer notified</text>
-          <rect x="950" y="174" width="226" height="82" rx="12" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
-          <use href="#chk" x="976" y="202"/>
-          <text x="996" y="207" font-weight="800" fill="#111">Enquiry answered</text>
-          <text x="976" y="234" font-size="12.5" fill="#55554f">Instant reply, saved to a sheet</text>
-          <rect x="950" y="296" width="226" height="82" rx="12" fill="#39ff14"/>
-          <use href="#chk" x="976" y="324"/>
-          <text x="996" y="329" font-weight="800" fill="#111">Review requested</text>
-          <text x="976" y="356" font-size="12.5" fill="#111">Sent the day after a visit</text>
-        </g>
-      </svg>
-    </div>
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="Apex Systems home"><img src="logo-white.png" alt="Apex Systems" width="848" height="320"></a>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+61432973286"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+61 432 973 286</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </header>
+<div class="mouse" aria-hidden="true"></div>
 
-<section class="band con2" id="what">
-  <div class="wrap two">
-    <div>
-      <h2>What Apex Systems does</h2>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <div class="lab">Based in</div>
+    <div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#f3f3ee"/><g stroke="#000" stroke-linecap="round"><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke-width="5"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke-width="3"/><line id="sh" x1="50" y1="56" x2="50" y2="12" stroke-width="1.5" stroke="#0a8f2a"/></g><circle cx="50" cy="50" r="3.5"/></svg><div><b>Melbourne</b><span id="mtime">&nbsp;</span></div></div>
+    <div class="ct"><a href="mailto:hudson@apexsystemsweb.com">hudson@apexsystemsweb.com</a><a href="tel:+61432973286">+61 432 973 286</a></div>
+  </div>
+  <div class="r">
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mfoot"><a href="/demo/">Try the ordering demo</a><a href="mailto:hudson@apexsystemsweb.com">Email Hudson</a></div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- 1. pinned hero: the APEX wordmark opens a window onto the scene, then fills solid -->
+<section class="hero" id="hero" aria-label="Apex Systems">
+  <h1 class="sr">Apex Systems: websites, online ordering and automations for cafés and restaurants</h1>
+  <div class="stage">
+    <div class="scene" aria-hidden="true">
+      <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div><div class="b b4"></div>
+      <div class="grid"></div>
+      <svg class="tri" viewBox="0 0 100 90" fill="none" stroke="#eafff0" stroke-width="2.2"><path d="M50 4 96 86H4Z"/><path d="M38 25 18 60"/><path d="M50 4l16 29"/><path d="M28 70h44l-8-14H40"/></svg>
     </div>
-    <div>
-      <p>Lots of good local businesses run on a Facebook page, a Google listing and a phone that never stops ringing. Customers go looking for a menu, opening hours or a way to book, can't find it quickly, and end up somewhere else.</p>
-      <p>Apex Systems fixes that in two parts. First, a clean, fast website with everything a customer needs on one screen: menu, hours, location, bookings and online ordering. Second, a few small automations behind it, so routine jobs like answering enquiries, chasing reviews and reminding regulars happen without you lifting a finger.</p>
-      <p class="muted" style="margin:0">Based in Melbourne, working with businesses across Australia.</p>
+    <svg class="mask" id="mask" aria-hidden="true"><rect width="100%" height="100%" fill="#000"/><g id="mg"><text id="mt" text-anchor="middle" dominant-baseline="central" fill="#fff">APEX</text></g><rect id="mr" width="100%" height="100%" fill="#fff"/></svg>
+    <div class="frame" id="frame"></div>
+    <svg class="fill" id="fill" aria-hidden="true"><g id="fg"><text id="ft" text-anchor="middle" dominant-baseline="central" fill="#f3f3ee" opacity="0">APEX</text></g></svg>
+    <div class="sub" id="sub" aria-hidden="true">SYSTEMS</div>
+    <p class="tag" id="tag">Websites, commission-free ordering and automations for cafés and restaurants.</p>
+    <div class="hint" id="hint" aria-hidden="true">Scroll</div>
+  </div>
+</section>
+
+<!-- 2. particles + headline -->
+<section class="intro" aria-labelledby="h-intro">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="big split" id="h-intro">Your orders, <em>minus</em> the commission.</h2>
+    <p class="lead rv">Delivery apps keep up to 30% of every order. Apex Systems gives your café or restaurant its own website and ordering, so customers order and pay through you, and the money stays in your business.</p>
+    <div class="cta rv"><a class="btn" href="#work">See our work</a><a class="btn ghost" href="#contact">Contact us</a></div>
+  </div>
+</section>
+
+<!-- 3. services -->
+<section class="svc" id="services" aria-labelledby="h-svc">
+  <div class="bg" id="svcbg" aria-hidden="true"></div>
+  <h2 class="giant" id="h-svc" data-slide="right">our services</h2>
+  <div class="wrap cards">
+    <article class="card rv">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4M2.5 8h19"/></svg>
+      <h3>Websites</h3>
+      <p>Fast, clean sites with everything a customer looks for on one screen.</p>
+      <ul><li>Menu built into the page</li><li>Hours, map and tap-to-call</li><li>Your own domain</li><li>Local SEO setup</li></ul>
+    </article>
+    <article class="card rv">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.5 12.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+      <h3>Online ordering</h3>
+      <p>Your own click &amp; collect and delivery, without the app commission.</p>
+      <ul><li>Pickup paid through Square</li><li>Delivery by Uber Direct</li><li>Kitchen notifications</li><li>Works with your POS</li></ul>
+    </article>
+    <article class="card rv">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+      <h3>Automations</h3>
+      <p>Small jobs that run in the background, so you don't have to.</p>
+      <ul><li>Instant enquiry replies</li><li>Google review requests</li><li>Rebooking reminders</li><li>Forms to spreadsheets</li></ul>
+    </article>
+    <article class="card rv">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <h3>Care plans</h3>
+      <p>Hosting, security and updates handled each month.</p>
+      <ul><li>Menu and price changes</li><li>Holiday hours</li><li>Specials banner</li><li>Google profile posts</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- 4. work: pinned sideways gallery -->
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="pin">
+    <h2 class="giant" id="h-work" data-slide="left">our work</h2>
+    <div class="track" id="track">
+      <a class="wk demo" href="/demo/">
+        <div class="phone" aria-hidden="true"><div class="s"><b>Little Fig Café</b><span>Pickup · Ready in 15 min</span><div class="it"><span>Flat white</span><span>$5.00</span></div><div class="it"><span>Smashed avo</span><span>$19.00</span></div><div class="it"><span>Banana bread</span><span>$6.50</span></div><div class="bt">Checkout · $30.50</div></div></div>
+        <div class="ov"><div class="k">Live demo</div><h3>Café ordering</h3><p>Order like a customer, then see it land in the kitchen view.</p><span class="go">Try the demo →</span></div>
+      </a>
+      <a class="wk" href="https://ggdetailing.com.au" target="_blank" rel="noopener">
+        <img src="shot-gg.jpg" alt="G&amp;G Detailing home page" width="1120" height="630" loading="lazy">
+        <div class="ov"><div class="k">Website · Bookings</div><h3>G&amp;G Detailing</h3><p>16-page site for a mobile car detailing business, with online bookings built in.</p><span class="go">ggdetailing.com.au →</span></div>
+      </a>
+      <a class="wk" href="https://arvoco.com.au" target="_blank" rel="noopener">
+        <img src="shot-arvo.jpg" alt="Arvo Co home page" width="1120" height="630" loading="lazy">
+        <div class="ov"><div class="k">Online store</div><h3>Arvo Co</h3><p>Online store for an Australian beach-gear brand, with checkout and payments connected.</p><span class="go">arvoco.com.au →</span></div>
+      </a>
+      <a class="wk next" href="#contact">
+        <div class="ov"><div class="k">Next up</div><h3>Your venue could be here.</h3><p>Get a free sample homepage built with your own name and menu.</p><span class="go">Get yours →</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="band" id="how">
+<!-- 5. margins -->
+<section class="marg" aria-labelledby="h-marg">
   <div class="wrap">
-    <div class="head">
-      <h2>What's involved</h2>
-      <p class="lead">Four steps. You spend about an hour of your time in total; Apex does the rest.</p>
+    <h2 class="ttl split" id="h-marg">We don't just build sites. We win back your margins.</h2>
+    <div class="row">
+      <div class="stat rv">
+        <div class="k">Delivery apps take</div>
+        <div class="n"><span data-count="30">0</span>%</div>
+        <h3>of every order. Yours costs about 2.2%.</h3>
+        <p>With your own ordering, pickup is paid through Square and delivery is booked through Uber Direct for a flat fee that the customer can pay. No commission on your food.</p>
+        <a href="/demo/">See the savings calculator</a>
+      </div>
+      <div class="tools rv" aria-label="Tools Apex connects">
+        <span>Square</span><span>Uber Direct</span><span>Google Business</span><span>OpenTable</span><span>ResDiary</span><span>NowBookIt</span><span>Instagram</span><span>Google Sheets</span><span>Your domain</span>
+      </div>
     </div>
+    <div class="calc">
+      <div class="rv"><b>$<span data-count="30">0</span></b><span>Example order total</span></div>
+      <div class="rv"><b>−$<span data-count="9" data-dec="0">0</span></b><span>Lost at 30% app commission</span></div>
+      <div class="rv"><b class="hi">−$0.66</b><span>Card fee on your own ordering (2.2%)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. how it works -->
+<section class="sec" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head"><h2 class="giant split" id="h-how" style="font-size:clamp(52px,8vw,120px)">how it works</h2><p class="rv">Four steps. About an hour of your time in total; Apex does the rest.</p></div>
     <div class="steps">
-      <div class="step"><span class="n">1</span><div class="t">15–20 min call</div><h3>Quick chat</h3><p>We talk about your business, what customers ask you most, and what's eating your time. No cost, no obligation.</p></div>
-      <div class="step"><span class="n">2</span><div class="t">Free, within a few days</div><h3>See a demo</h3><p>You get a sample homepage built with your own name, menu and photos, so you can see exactly what you'd be getting before paying anything.</p></div>
-      <div class="step"><span class="n">3</span><div class="t">About 2 weeks</div><h3>Build</h3><p>Once you're happy, a 50% deposit starts the build. You send your logo, menu and any photos; Apex writes the rest and sets up bookings, ordering and automations.</p></div>
-      <div class="step"><span class="n">4</span><div class="t">Launch day</div><h3>Go live</h3><p>The site goes live on your own domain, linked to your Google listing. The balance is paid on launch, and you can pick a care plan to keep it updated.</p></div>
+      <div class="step rv"><div class="n">01</div><div class="t">15–20 min call</div><h3>Quick chat</h3><p>We talk about your business, what customers ask you most, and what's eating your time. No cost, no obligation.</p></div>
+      <div class="step rv"><div class="n">02</div><div class="t">Free, within a few days</div><h3>See a demo</h3><p>A sample homepage built with your own name, menu and photos, so you see exactly what you'd get before paying anything.</p></div>
+      <div class="step rv"><div class="n">03</div><div class="t">About 2 weeks</div><h3>Build</h3><p>A 50% deposit starts the build. You send your logo, menu and photos; Apex writes the rest and sets up ordering and automations.</p></div>
+      <div class="step rv"><div class="n">04</div><div class="t">Launch day</div><h3>Go live</h3><p>Live on your own domain and linked to your Google listing. The balance is paid on launch, and a care plan keeps it updated.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band con" id="automations">
+<!-- 7. pricing -->
+<section class="sec" id="pricing" aria-labelledby="h-price" style="padding-top:4vh">
   <div class="wrap">
-    <div class="head">
-      <h2>Automations that save you time</h2>
-      <p class="lead">Small, reliable workflows that run in the background. Each one is set up to suit how your business already works.</p>
-    </div>
-    <div class="two">
-      <div class="autos">
-        <div class="auto"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#39ff14"/><path d="M12 15h20v14H18l-6 5z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>Instant replies to enquiries</h3><p>Function, catering or booking enquiries get a friendly reply straight away, with the details logged to a spreadsheet so nothing slips through.</p></div>
-        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><path d="M22 11l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L22 27.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#39ff14"/></svg><h3>Google review requests</h3><p>A short message the day after a booking or order, asking happy customers to leave a review. More reviews means you show up higher on Google Maps.</p></div>
-        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><rect x="12" y="13" width="20" height="19" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 19h20M17 10v6M27 10v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Rebooking reminders</h3><p>For appointment businesses: a text a few weeks after a visit inviting the customer back, with a link straight to your booking page.</p></div>
-        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><path d="M13 16h18l-2 12H15z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 16a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="2.2"/></svg><h3>Online ordering and delivery</h3><p>Pickup orders through Square or your own system, delivery through Uber Direct or the apps, all linked from your site so customers order from you directly.</p></div>
-        <div class="auto"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="#000" stroke="#39ff14" stroke-width="1.5"/><rect x="12" y="12" width="20" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 19h20M12 25h20M19 12v20" stroke="#fff" stroke-width="2"/></svg><h3>Forms to spreadsheets</h3><p>Feedback forms, sign-ups and leads land in a Google Sheet automatically, ready to sort, follow up or send to your accountant.</p></div>
-      </div>
-      <div class="flow">
-        <h3>Example: a function enquiry</h3>
-        <p class="muted" style="margin:0;font-size:15.5px">What happens when someone asks about a 30th birthday booking at 10pm on a Sunday.</p>
-        <ol>
-          <li class="hot"><span class="dot">1</span><b>Customer fills in the enquiry form</b><span>Date, guest numbers, budget.</span> <span class="tm">10:02 pm</span></li>
-          <li><span class="dot">2</span><b>They get an instant reply</b><span>Thanks, your function pack attached, and when you'll call them back.</span> <span class="tm">10:02 pm</span></li>
-          <li><span class="dot">3</span><b>You get a summary</b><span>By email or text, and the details are added to your bookings sheet.</span> <span class="tm">10:02 pm</span></li>
-          <li><span class="dot">4</span><b>You call them in the morning</b><span>Everything you need is already in front of you.</span> <span class="tm">9:00 am</span></li>
-          <li class="hot"><span class="dot">5</span><b>After the event, a review request</b><span>Sent automatically the next day.</span> <span class="tm">next day</span></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="pricing">
-  <div class="wrap">
-    <div class="head">
-      <h2>Website packages</h2>
-      <p class="lead">One-off setup prices in AUD. Start small and upgrade later by paying only the difference.</p>
-    </div>
+    <div class="head"><h2 class="giant split" id="h-price" style="font-size:clamp(52px,8vw,120px)">pricing</h2><p class="rv">One-off setup prices in AUD. Start small and upgrade later by paying only the difference.</p></div>
     <div class="plans">
-      <div class="plan">
-        <h3>Starter</h3>
-        <div class="price"><small>from </small>$1,200</div>
-        <p class="muted" style="margin:0;font-size:15.5px">A one-page site with the essentials.</p>
-        <ul>
-          <li>Menu built into the page, not a PDF</li>
-          <li>Opening hours and location map</li>
-          <li>Contact details, tap to call</li>
-          <li>Mobile-friendly design</li>
-          <li>Connected to your own domain</li>
-        </ul>
-      </div>
-      <div class="plan pop">
-        <span class="tag">Most popular</span>
-        <h3>Standard</h3>
-        <div class="price"><small>from </small>$2,500</div>
-        <p class="muted" style="margin:0;font-size:15.5px">Everything in Starter, plus bookings and ordering.</p>
-        <ul>
-          <li>Online reservations (OpenTable, ResDiary, NowBookIt and others)</li>
-          <li>Online ordering links or your own system</li>
-          <li>Photo gallery and Instagram feed</li>
-          <li>Linked to your Google Business Profile</li>
-          <li>Local SEO setup</li>
-          <li>Two rounds of revisions</li>
-        </ul>
-      </div>
-      <div class="plan">
-        <h3>Premium</h3>
-        <div class="price"><small>from </small>$4,000</div>
-        <p class="muted" style="margin:0;font-size:15.5px">Everything in Standard, plus functions and an automation.</p>
-        <ul>
-          <li>Functions and events page with enquiry form</li>
-          <li>Multiple menus: lunch, dinner, drinks, specials</li>
-          <li>Dietary and allergen tags</li>
-          <li>Gift voucher links</li>
-          <li>Extra pages to rank for your cuisine and suburb</li>
-          <li>One automation included</li>
-        </ul>
-      </div>
+      <div class="plan rv"><h3>Starter</h3><div class="pr"><small>from</small>$1,200</div><p>A one-page site with the essentials.</p><ul><li>Menu built into the page, not a PDF</li><li>Opening hours and location map</li><li>Contact details, tap to call</li><li>Mobile-friendly design</li><li>Connected to your own domain</li></ul></div>
+      <div class="plan pop rv"><span class="badge">Most popular</span><h3>Standard</h3><div class="pr"><small>from</small>$2,500</div><p>Everything in Starter, plus bookings and ordering.</p><ul><li>Online reservations (OpenTable, ResDiary, NowBookIt and others)</li><li>Online ordering links or your own system</li><li>Photo gallery and Instagram feed</li><li>Linked to your Google Business Profile</li><li>Local SEO setup</li><li>Two rounds of revisions</li></ul></div>
+      <div class="plan rv"><h3>Premium</h3><div class="pr"><small>from</small>$4,000</div><p>Everything in Standard, plus functions and an automation.</p><ul><li>Functions and events page with enquiry form</li><li>Multiple menus: lunch, dinner, drinks, specials</li><li>Dietary and allergen tags</li><li>Gift voucher links</li><li>Extra pages to rank for your cuisine and suburb</li><li>One automation included</li></ul></div>
     </div>
-
     <div class="care">
-      <div class="row"><b>Essentials care</b><span class="p">$99/mo</span><span>Hosting, security and uptime monitoring, plus minor updates like prices and hours.</span></div>
-      <div class="row"><b>Growth care</b><span class="p">$179/mo</span><span>Unlimited small updates, seasonal menu changes, holiday hours and a specials banner.</span></div>
-      <div class="row"><b>Pro care</b><span class="p">$249/mo</span><span>Everything in Growth, plus a monthly Google Business Profile post and fresh photo updates.</span></div>
+      <div class="rv"><b>Essentials care<span>$99/mo</span></b><p>Hosting, security and uptime monitoring, plus minor updates like prices and hours.</p></div>
+      <div class="rv"><b>Growth care<span>$179/mo</span></b><p>Unlimited small updates, seasonal menu changes, holiday hours and a specials banner.</p></div>
+      <div class="rv"><b>Pro care<span>$249/mo</span></b><p>Everything in Growth, plus a monthly Google Business Profile post and fresh photo updates.</p></div>
     </div>
-    <p class="note">Care plans are month to month. Extra automations outside a package are quoted per job. Other work is $75 an hour in 30-minute blocks, with a written quote first for anything over two hours. Moving premises? Updating your address, map and hours is free.</p>
+    <p class="small">Care plans are month to month. Extra automations outside a package are quoted per job. Other work is $75 an hour in 30-minute blocks, with a written quote first for anything over two hours. Moving premises? Updating your address, map and hours is free.</p>
   </div>
 </section>
 
-<section class="band con2" id="work">
+<!-- 8. faq -->
+<section class="sec" id="faq" aria-labelledby="h-faq" style="padding-top:4vh">
   <div class="wrap">
-    <div class="head">
-      <h2>Sites we've built</h2>
-      <p class="lead">Live sites built and run by Apex Systems' founder, Hudson. Have a click around.</p>
-    </div>
-    <div class="work">
-      <a class="site" href="https://ggdetailing.com.au" target="_blank" rel="noopener">
-        <span class="bar"><i></i><i></i><i></i><em>ggdetailing.com.au</em></span><img class="shot" src="shot-gg.jpg" alt="G&amp;G Detailing home page" width="1120" height="630" loading="lazy">
-        <div><h3>G&amp;G Detailing</h3><p>16-page site for a mobile car detailing business, with online bookings built in.</p><span class="u">ggdetailing.com.au</span></div>
-      </a>
-      <a class="site" href="https://arvoco.com.au" target="_blank" rel="noopener">
-        <span class="bar"><i></i><i></i><i></i><em>arvoco.com.au</em></span><img class="shot" src="shot-arvo.jpg" alt="Arvo Co home page" width="1120" height="630" loading="lazy">
-        <div><h3>Arvo Co</h3><p>Online store for an Australian beach-gear brand, with checkout and payments connected.</p><span class="u">arvoco.com.au</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq">
-  <div class="wrap two">
-    <div>
-      <h2>Common questions</h2>
-      <p class="lead" style="margin-top:16px">Anything not covered here, just ask.</p>
-    </div>
+    <div class="head"><h2 class="giant split" id="h-faq" style="font-size:clamp(52px,8vw,120px)">questions</h2><p class="rv">Anything not covered here, just ask.</p></div>
     <div class="faq">
-      <details open><summary>Do I need to know anything technical?</summary><p>No. You tell us about your business and send a logo, menu and a few photos if you have them. Apex handles the domain, design, writing, setup and launch.</p></details>
-      <details><summary>Who owns the website and domain?</summary><p>You do. The domain is registered in your business's name. A domain usually costs about $20–40 a year.</p></details>
-      <details><summary>How much does it cost to keep running?</summary><p>With a care plan, hosting, security and updates are all included. Without one, you pay the website platform's subscription yourself (about $40 a month) and make your own changes.</p></details>
-      <details><summary>How do payments work?</summary><p>A 50% deposit to start the build, and the balance when the site goes live. Care plans are billed monthly and can be cancelled with written notice once any minimum term is finished.</p></details>
-      <details><summary>Can I start small and add things later?</summary><p>Yes. Start on Starter or Standard and upgrade whenever you like by paying only the difference between packages. Automations can be added at any time.</p></details>
-      <details><summary>I already have Uber Eats or a booking system. Do I have to change?</summary><p>No. Your website links to the systems you already use. If you'd like to take orders directly and avoid app commissions, we can set that up too.</p></details>
-      <details><summary>How long does it take?</summary><p>About two weeks from sign-off, depending on how quickly we get your menu and photos. The demo comes first and is free.</p></details>
+      <details class="rv"><summary>Do I need to know anything technical?</summary><p>No. You tell us about your business and send a logo, menu and a few photos if you have them. Apex handles the domain, design, writing, setup and launch.</p></details>
+      <details class="rv"><summary>I already use Uber Eats. Do I have to stop?</summary><p>No. Keep the apps for customers who find you there. Your own ordering sits alongside them, so regulars who already know you can order direct and you keep the commission.</p></details>
+      <details class="rv"><summary>Who owns the website and domain?</summary><p>You do. The domain is registered in your business's name. A domain usually costs about $20–40 a year.</p></details>
+      <details class="rv"><summary>How much does it cost to keep running?</summary><p>With a care plan, hosting, security and updates are all included. Without one, you pay the website platform's subscription yourself (about $40 a month) and make your own changes.</p></details>
+      <details class="rv"><summary>How do payments work?</summary><p>A 50% deposit to start the build, and the balance when the site goes live. Care plans are billed monthly and can be cancelled with written notice once any minimum term is finished.</p></details>
+      <details class="rv"><summary>Can I start small and add things later?</summary><p>Yes. Start on Starter or Standard and upgrade whenever you like by paying only the difference between packages. Automations can be added at any time.</p></details>
+      <details class="rv"><summary>How long does it take?</summary><p>About two weeks from sign-off, depending on how quickly we get your menu and photos. The demo comes first and is free.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band cta" id="contact">
+<!-- 9. contact -->
+<section class="pre" id="contact" aria-labelledby="h-con">
+  <h2 class="sr" id="h-con">Contact</h2>
+  <div class="marq" aria-hidden="true"><div>Let's talk <em>●</em> <span>Free demo</span> <em>●</em> </div><div>Let's talk <em>●</em> <span>Free demo</span> <em>●</em> </div></div>
   <div class="wrap">
-    <div>
-      <h2>See what your business could look like</h2>
-      <p class="lead" style="margin-top:16px">Send a quick email or give Hudson a call with your business name. You'll get a free sample homepage built with your own details, and a short call to walk through it. No obligation.</p>
+    <div class="row">
+      <div class="rv"><h3>See your venue online</h3><p>Send your business name and you'll get a free sample homepage built with your own details, plus a short call to walk through it. No obligation.</p><p style="margin-top:22px"><a class="btn" style="font-size:13px" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo">Email for a free demo</a></p></div>
+      <div class="rv"><h3>Contact Hudson</h3><a href="mailto:hudson@apexsystemsweb.com">hudson@apexsystemsweb.com</a><a href="tel:+61432973286">+61 432 973 286</a></div>
+      <div class="rv"><h3>Location</h3><div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#f3f3ee"/><g stroke="#000" stroke-linecap="round"><line class="hh" x1="50" y1="50" x2="50" y2="28" stroke-width="5"/><line class="mh" x1="50" y1="50" x2="50" y2="16" stroke-width="3"/><line class="sh" x1="50" y1="56" x2="50" y2="12" stroke-width="1.5" stroke="#0a8f2a"/></g><circle cx="50" cy="50" r="3.5"/></svg><div><b>Melbourne, Victoria</b><span class="mtime">&nbsp;</span></div></div><p style="margin-top:14px">Working with cafés and restaurants across Australia.</p></div>
     </div>
-    <div class="card2">
-      <dl>
-        <dt>Contact</dt><dd>Hudson, Apex Systems</dd>
-        <dt>Phone</dt><dd><a href="tel:+61432973286" class="nowrap">+61 432 973 286</a></dd>
-        <dt>Email</dt><dd>hudson@apexsystemsweb.com</dd>
-        <dt>Based in</dt><dd>Melbourne, Victoria</dd>
-        <dt>Works with</dt><dd>Businesses across Australia</dd>
-      </dl>
-      <a class="btn y" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo">Email for a free demo</a>
-      <a class="btn ghost" href="tel:+61432973286">Call +61 432 973 286</a>
-    </div>
+    <div class="foot"><span>© 2026 Apex Systems</span><span>hudson@apexsystemsweb.com · +61 432 973 286</span></div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <span><img class="flogo" src="logo-white.png" alt="Apex Systems" width="98" height="34">© 2026 Apex Systems</span>
-    <span>hudson@apexsystemsweb.com · <a href="tel:+61432973286" style="text-decoration:none">+61 432 973 286</a></span>
-  </div>
-</footer>
+</main>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => 1 - Math.pow(1 - t, 3);
+const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+let W = innerWidth, H = innerHeight;
+
+/* menu + clocks */
+const burger = $('#burger'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); };
+burger.onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+$$('.menu a').forEach((a, i) => { a.style.transitionDelay = (0.35 + i * 0.06) + 's'; a.addEventListener('click', () => setMenu(false)); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+function tick(){
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+  const h = +parts.hour % 24, m = +parts.minute, s = +parts.second;
+  const set = (sel, deg) => $$(sel).forEach(el => el.setAttribute('transform', `rotate(${deg} 50 50)`));
+  set('#hh,.hh', (h % 12) * 30 + m / 2); set('#mh,.mh', m * 6 + s / 10); set('#sh,.sh', s * 6);
+  const txt = new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',minute:'2-digit'}).format(new Date());
+  $$('#mtime,.mtime').forEach(el => el.textContent = txt);
+}
+tick(); setInterval(tick, 1000);
+
+/* split headings into words */
+$$('.split').forEach(el => {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.append(' '); return; }
+        const o = document.createElement('span'); o.className = 'w';
+        const i = document.createElement('span'); i.textContent = w; o.append(i); frag.append(o);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) walk(n);
+  });
+  walk(el);
+  [...el.querySelectorAll('.w>span')].forEach((s, i) => s.style.transitionDelay = (i * 0.07) + 's');
+});
+
+/* reveals + counters */
+const counted = new WeakSet();
+function count(el){
+  if (counted.has(el)) return; counted.add(el);
+  const to = +el.dataset.count, t0 = performance.now(), d = 1400;
+  const step = now => { const t = clamp((now - t0) / d); el.textContent = Math.round(to * ease(t)); if (t < 1) requestAnimationFrame(step); };
+  reduce ? el.textContent = to : requestAnimationFrame(step);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(count);
+  io.unobserve(e.target);
+}), { rootMargin: '0px 0px -12% 0px' });
+$$('.rv,.split,.step').forEach(el => io.observe(el));
+// stagger siblings in grids
+$$('.cards,.steps,.plans,.care,.calc,.faq,.pre .row').forEach(g => [...g.children].forEach((c, i) => c.style.transitionDelay = (i * 0.12) + 's'));
+
+/* hero wordmark */
+const hero = $('#hero'), mask = $('#mask'), fill = $('#fill'), mg = $('#mg'), fg = $('#fg'), mt = $('#mt'), ft = $('#ft'), mr = $('#mr');
+const frame = $('#frame'), sub = $('#sub'), tag = $('#tag'), hint = $('#hint');
+let fs = 300;
+function sizeHero(){
+  W = innerWidth; H = innerHeight;
+  [mask, fill].forEach(s => s.setAttribute('viewBox', `0 0 ${W} ${H}`));
+  fs = Math.min(W * 0.31, H * 0.46);
+  [mt, ft].forEach(t => { t.setAttribute('x', W / 2); t.setAttribute('y', H / 2); t.setAttribute('font-size', fs); });
+  sub.style.top = (H / 2 + fs * 0.42) + 'px';
+}
+sizeHero();
+function heroFrame(){
+  const r = hero.getBoundingClientRect();
+  const p = reduce ? 1 : clamp(-r.top / (r.height - H));
+  if (r.bottom < 0) return;
+  // 1. black frame closes in
+  const f = ease(seg(p, 0, .14));
+  frame.style.borderWidth = `${f * H * .07}px ${f * W * .06}px`;
+  // 2. solid window fades into letters while the word zooms out
+  const z = easeIO(seg(p, .06, .58));
+  const s = 1 + (16 - 1) * (1 - z);
+  const px = W / 2 + fs * 0.14 * (1 - z); // zoom out from the stem of the "E"
+  const tr = `translate(${W/2} ${H/2}) scale(${s}) translate(${-px} ${-H/2})`;
+  mg.setAttribute('transform', tr); fg.setAttribute('transform', tr);
+  mr.setAttribute('opacity', 1 - ease(seg(p, .04, .22)));
+  // 3. letters fill solid, frame opens back up to black
+  ft.setAttribute('opacity', ease(seg(p, .6, .74)));
+  // 4. "SYSTEMS" and tagline
+  const t4 = ease(seg(p, .7, .84));
+  sub.style.opacity = t4; sub.style.transform = `translateY(${(1 - t4) * 30}px)`;
+  tag.style.opacity = t4; tag.style.transform = `translateY(${(1 - t4) * 30}px)`;
+  hint.style.opacity = 1 - seg(p, 0, .05);
+  // 5. everything lifts away
+  const t5 = seg(p, .9, 1);
+  hero.querySelector('.stage').style.opacity = 1 - t5 * .6;
+}
+
+/* particles */
+const cv = $('#dots'), cx = cv.getContext('2d');
+const COLS = ['#39ff14','#39ff14','#00e5a0','#2fd4ff','#f3f3ee','#f3f3ee','#ffd166','#b6ff9e'];
+let dots = [], mouse = { x: -999, y: -999 }, dpr = 1;
+function sizeDots(){
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  const b = cv.getBoundingClientRect();
+  cv.width = b.width * dpr; cv.height = b.height * dpr;
+  const n = Math.round(Math.min(110, b.width * b.height / 13000));
+  dots = Array.from({ length: n }, () => ({
+    x: Math.random() * b.width, y: Math.random() * b.height,
+    r: 1.6 + Math.random() * 3.6, c: COLS[Math.random() * COLS.length | 0],
+    vx: (Math.random() - .5) * .25, vy: -(.08 + Math.random() * .3), z: .3 + Math.random() * .9, ox: 0, oy: 0
+  }));
+}
+sizeDots();
+cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
+cv.parentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+let dotsOn = false;
+new IntersectionObserver(es => { dotsOn = es[0].isIntersecting; }).observe(cv);
+function drawDots(){
+  const b = cv.getBoundingClientRect(), w = b.width, h = b.height;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+  const par = b.top * .25;
+  for (const d of dots){
+    if (!reduce){ d.x += d.vx; d.y += d.vy; }
+    if (d.y < -20) { d.y = h + 20; d.x = Math.random() * w; }
+    if (d.x < -20) d.x = w + 20; if (d.x > w + 20) d.x = -20;
+    const py = d.y + par * d.z;
+    const dx = d.x - mouse.x, dy = py - mouse.y, dist = Math.hypot(dx, dy);
+    const push = dist < 120 ? (120 - dist) / 120 * 26 : 0;
+    d.ox += ((dist ? dx / dist : 0) * push - d.ox) * .08; d.oy += ((dist ? dy / dist : 0) * push - d.oy) * .08;
+    cx.beginPath(); cx.arc(d.x + d.ox, ((py + d.oy) % (h + 40) + h + 40) % (h + 40) - 20, d.r * d.z, 0, 6.283);
+    cx.fillStyle = d.c; cx.globalAlpha = .55 + d.z * .45; cx.fill();
+  }
+  cx.globalAlpha = 1;
+}
+
+/* sliding titles, services backdrop, work gallery */
+const slides = $$('[data-slide]'), svcbg = $('#svcbg');
+const work = $('#work'), track = $('#track'), wtitle = $('#h-work');
+function scrollScenes(){
+  const mobile = W <= 760;
+  slides.forEach(el => {
+    if (el === wtitle) return;
+    const r = el.getBoundingClientRect();
+    const t = clamp((H - r.top) / (H * .9));
+    const dir = el.dataset.slide === 'right' ? 1 : -1;
+    el.style.transform = `translateX(${dir * (1 - ease(t)) * 45}vw)`;
+  });
+  const sr = svcbg.parentElement.getBoundingClientRect();
+  svcbg.style.transform = `translateY(${sr.top * -.15}px) scale(1.1)`;
+  if (!mobile){
+    const r = work.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - H));
+    const max = track.scrollWidth - W + W * .08;
+    track.style.transform = `translateX(${-p * max}px)`;
+    const tin = ease(clamp((H - r.top) / H));
+    wtitle.style.transform = `translateX(${(-(1 - tin) * 40) + p * 18}vw)`;
+  }
+}
+
+/* main loop */
+let lastY = -1;
+function loop(){
+  const y = scrollY;
+  if (y !== lastY){
+    lastY = y;
+    heroFrame(); scrollScenes();
+    $('#hdr').classList.toggle('solid', y > H * 3.6);
+    document.body.classList.toggle('scrolled', y > 40);
+  }
+  if (dotsOn) drawDots();
+  requestAnimationFrame(loop);
+}
+addEventListener('resize', () => { sizeHero(); sizeDots(); lastY = -1; });
+document.fonts && document.fonts.ready.then(() => { lastY = -1; });
+loop();
+})();
+</script>
 </body>
 </html>
