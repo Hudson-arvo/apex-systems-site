@@ -149,7 +149,31 @@ label.f small{font-weight:400;color:var(--mut)}
 .contact p{margin:8px 0 0}
 .contact a{color:#000;font-weight:800}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "app" "rest"}.appcol{position:static;max-width:440px;width:100%;margin:20px auto 0}}
-@media(max-width:600px){.phone{border-width:6px;border-radius:26px;height:calc(100svh - 90px)}.cmp{grid-template-columns:minmax(0,1fr) auto}.cmp .tr{grid-column:1/-1;order:3}}
+@media(max-width:600px){
+  /* on a real phone: no phone-inside-a-phone frame, the app fills the width, and the page still scrolls past it */
+  .strip{font-size:13px;padding:8px 16px;flex-wrap:nowrap;align-items:center}
+  .strip span{display:none}
+  .strip::before{content:"Demo: sample café, no real orders";color:var(--mut)}
+  .strip a{white-space:nowrap;font-size:0}
+  .strip a::after{content:"Back to Apex";font-size:13px}
+  .wrap{padding:18px 14px 48px}
+  .head h1{font-size:30px}
+  .head p{font-size:15px;margin-top:8px}
+  .appcol{margin-top:14px}
+  .tabs{position:sticky;top:6px;z-index:6;background:#0b0b0bee;backdrop-filter:blur(6px)}
+  .phone{border:1px solid var(--line);border-radius:20px;height:min(760px,78svh);min-height:480px;box-shadow:none}
+  .scr{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
+  .hero{grid-template-columns:minmax(0,1fr) 84px;padding:18px 16px 16px}
+  .hero h2{font-size:26px}
+  .item{padding:12px 4px}
+  .item .pr i{width:36px;height:36px;line-height:34px;font-size:18px}
+  .panel{max-height:92%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .x{width:44px;height:44px}
+  .ko footer button,.kfoot button{min-height:46px}
+  .cmp{grid-template-columns:minmax(0,1fr) auto}.cmp .tr{grid-column:1/-1;order:3}
+  .calc{padding:16px 14px}
+  .rest h2{margin-top:28px}
+}
 </style>
 </head>
 <body>
