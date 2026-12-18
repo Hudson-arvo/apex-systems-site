@@ -15,7 +15,7 @@
    a drifting particle field and staggered reveals. All of it switches off under prefers-reduced-motion. */
 :root{--bg:#000;--ink:#f3f3ee;--soft:#a3a3a3;--line:#232323;--g:#39ff14;--g2:#00e5a0;--card:#0b0b0b;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -32,10 +32,14 @@ p{margin:0}
 .btn.ghost:hover{background:var(--ink);color:#000}
 
 /* header */
-.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);pointer-events:none;transition:background .4s}
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px var(--pad);background:#000;border-bottom:1px solid var(--line);transition:background .4s}
 .hdr>*{pointer-events:auto}
-.hdr.solid{background:linear-gradient(#000d,#0000)}
-.logo img{height:34px;width:auto}
+.links{display:flex;gap:clamp(16px,2.2vw,32px)}
+.links a{font-weight:700;font-size:15px;text-decoration:none;color:var(--soft);white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--g);border-color:var(--g)}
+.hdr .btn{padding:11px 16px;font-size:12px}
+.logo img{height:30px;width:auto}
 .hdr-r{display:flex;align-items:center;gap:28px}
 .tel{font-weight:700;text-decoration:none;font-size:16px;display:flex;gap:9px;align-items:center}
 .tel:hover{color:var(--g)}
@@ -44,7 +48,8 @@ p{margin:0}
 .burger i{display:block;height:2px;background:var(--ink);transition:transform .4s,width .4s,background .4s;margin-left:auto}
 .burger i:nth-child(1){width:26px}.burger i:nth-child(2){width:18px}.burger i:nth-child(3){width:26px}
 .burger:hover i{width:26px}
-body.menu-open .hdr{z-index:70;background:none}
+body.menu-open .hdr{z-index:70;background:none;border-color:transparent}
+body.menu-open .links,body.menu-open .hdr .btn{visibility:hidden}
 body.menu-open .tel{color:#000}
 body.menu-open .burger i{background:#000}
 body.menu-open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -239,8 +244,15 @@ body.menu-open .menu nav a{opacity:1;transform:none}
 
 /* responsive */
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.plans,.care{grid-template-columns:minmax(0,1fr)}.plan.pop{order:-1}.marg .row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.tel span{display:none}}
+@media (max-width:900px){
+  .hdr{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}
+  .links{order:3;width:calc(100% + var(--pad)*2);margin:0 calc(var(--pad)*-1);padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;gap:22px;mask-image:linear-gradient(90deg,#000 85%,#0000)}
+  .links::-webkit-scrollbar{display:none}
+  html{scroll-padding-top:104px}
+}
+@media (max-width:480px){.hdr .btn{display:none}}
 @media (max-width:760px){
-  .tel span{display:none}
   .menu{grid-template-columns:minmax(0,1fr)}.menu .l{display:none}
   .cards,.steps{grid-template-columns:minmax(0,1fr)}
   .card>p{min-height:0}
@@ -264,7 +276,16 @@ body.menu-open .menu nav a{opacity:1;transform:none}
 
 <header class="hdr" id="hdr">
   <a class="logo" href="#top" aria-label="Apex Systems home"><img src="logo-white.png" alt="Apex Systems" width="848" height="320"></a>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#services">Services</a>
+    <a href="#work">Our Work</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <div class="hdr-r">
+    <a class="btn" href="/demo/">Try the demo</a>
     <a class="tel" href="tel:+61432973286"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+61 432 973 286</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
@@ -632,12 +653,17 @@ function loop(){
   if (y !== lastY){
     lastY = y;
     heroFrame(); scrollScenes();
-    $('#hdr').classList.toggle('solid', y > H * 3.6);
     document.body.classList.toggle('scrolled', y > 40);
   }
   if (dotsOn) drawDots();
   requestAnimationFrame(loop);
 }
+/* highlight the section in view in the top bar */
+const navLinks = $$('#links a'), secs = navLinks.map(a => $(a.getAttribute('href')));
+const markOn = () => { const mid = innerHeight * 0.35; let cur = -1;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= mid) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+addEventListener('scroll', markOn, {passive:true}); markOn();
 addEventListener('resize', () => { sizeHero(); sizeDots(); lastY = -1; });
 document.fonts && document.fonts.ready.then(() => { lastY = -1; });
 loop();
