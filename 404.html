@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apex Systems</title>
+<script>
+/* Links copied with a full stop or bracket on the end (".../demo." or ".../demo)") still land on the right page. */
+(function () {
+  var p = location.pathname, q = location.search.replace(/[.,;:!?)'"]+$/, ''), to = null;
+  if (/^\/demo/i.test(p)) to = '/demo/';
+  else if (/^\/index/i.test(p)) to = '/';
+  else if (/[.,;:!?)'"]+$/.test(p)) to = p.replace(/[.,;:!?)'"]+$/, '') || '/';
+  if (to && to !== p) location.replace(to + q + location.hash);
+})();
+</script>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#000;color:#f3f3ee;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font-size:28px;margin:0 0 8px}p{color:#a3a3a3;margin:0 0 22px}
+a{display:inline-block;margin:6px;padding:12px 20px;border:2px solid #39ff14;color:#39ff14;font-weight:800;text-decoration:none}
+a.m{background:#39ff14;color:#000}
+</style>
+</head>
+<body>
+<div>
+<h1>That page isn't here</h1>
+<p>The link may have been cut short.</p>
+<a class="m" href="/">Go to Apex Systems</a><a href="/demo/">Try the ordering demo</a>
+</div>
+</body>
+</html>

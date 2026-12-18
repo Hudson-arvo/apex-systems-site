@@ -28,6 +28,7 @@ p{margin:0}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-family:inherit;font-weight:800;font-size:13px;line-height:1;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--g);background:var(--g);color:#000;cursor:pointer;transition:transform .25s,background .25s,color .25s}
 .btn:hover{transform:translateY(-2px);background:#fff;border-color:#fff}
+.btn.line{background:transparent;color:var(--g)}.btn.line:hover{background:var(--g);color:#000;border-color:var(--g)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:#000}
 
@@ -322,7 +323,7 @@ body.menu-open .menu nav a{opacity:1;transform:none}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="mfoot"><a href="demo/index.html">Try the ordering demo</a><a href="mailto:hudson@apexsystemsweb.com">Email Hudson</a></div>
+    <div class="mfoot"><a href="demo/index.html">Try the ordering demo</a><a href="mailto:hudson@apexsystemsweb.com">Email Hudson</a><a href="#book" data-book>Book a 15-min call</a></div>
   </div>
 </div>
 
@@ -489,8 +490,8 @@ body.menu-open .menu nav a{opacity:1;transform:none}
   <div class="marq" aria-hidden="true"><div>Let's talk <em>●</em> <span>Free demo</span> <em>●</em> </div><div>Let's talk <em>●</em> <span>Free demo</span> <em>●</em> </div></div>
   <div class="wrap">
     <div class="row">
-      <div class="rv"><h3>See your venue online</h3><p>Send your business name and you'll get a free sample homepage built with your own details, plus a short call to walk through it. No obligation.</p><p style="margin-top:22px"><a class="btn" style="font-size:13px" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo%20for%20my%20venue" data-demo>Email for a free demo</a></p></div>
-      <div class="rv"><h3>Contact Hudson</h3><a href="mailto:hudson@apexsystemsweb.com">hudson@apexsystemsweb.com</a><a href="tel:+61432973286">+61 432 973 286</a></div>
+      <div class="rv"><h3>See your venue online</h3><p>Send your business name and you'll get a free sample homepage built with your own details, plus a short call to walk through it. No obligation.</p><p style="margin-top:22px"><a class="btn" style="font-size:13px" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo%20for%20my%20venue" data-demo>Email for a free demo</a></p><p style="margin-top:12px"><a class="btn line" style="font-size:13px" href="#book" data-book>Book a 15-min call</a></p></div>
+      <div class="rv"><h3>Contact Hudson</h3><a href="mailto:hudson@apexsystemsweb.com">hudson@apexsystemsweb.com</a><a href="tel:+61432973286">+61 432 973 286</a><a href="#book" data-book>Book a 15-min call</a></div>
       <div class="rv"><h3>Location</h3><div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#f3f3ee"/><g stroke="#000" stroke-linecap="round"><line class="hh" x1="50" y1="50" x2="50" y2="28" stroke-width="5"/><line class="mh" x1="50" y1="50" x2="50" y2="16" stroke-width="3"/><line class="sh" x1="50" y1="56" x2="50" y2="12" stroke-width="1.5" stroke="#0a8f2a"/></g><circle cx="50" cy="50" r="3.5"/></svg><div><b>Melbourne, Victoria</b><span class="mtime">&nbsp;</span></div></div><p style="margin-top:14px">Working with cafés and restaurants across Australia.</p></div>
     </div>
     <div class="foot"><span>© 2026 Apex Systems</span><span>hudson@apexsystemsweb.com · +61 432 973 286</span></div>
@@ -510,9 +511,10 @@ body.menu-open .menu nav a{opacity:1;transform:none}
       <a id="mx-app">Use my email app <span>Mail, Outlook app</span></a>
       <button id="mx-cp" type="button"><b id="mx-cb" style="font-weight:700">Copy the address</b> <span id="mx-cs">hudson@apexsystemsweb.com</span></button>
     </div>
-    <p class="alt">Or call or text <a href="tel:+61432973286">+61 432 973 286</a></p>
+    <p class="alt">Rather talk? <a href="#book" data-book>Book a 15-min call</a>, or call or text <a href="tel:+61432973286">+61 432 973 286</a></p>
   </div>
 </div>
+<script src="assets/apex.js"></script>
 <script>
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
