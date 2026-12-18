@@ -4,7 +4,7 @@
       name from the link). Off until GC below is set.
    3. "Book a 15-min call": any element with data-book opens the booking popup. */
 (() => {
-const GC = '';          // GoatCounter site code, e.g. 'apexsystems' for apexsystems.goatcounter.com
+const GC = 'hudsongrimmer';          // GoatCounter site code, e.g. 'apexsystems' for apexsystems.goatcounter.com
 const BOOK_URL = '';    // optional: a Calendly or Google booking page; when set, data-book opens it instead
 const PHONE = '+61432973286', PHONE_SHOW = '0432 973 286', TO = 'hudson@apexsystemsweb.com';
 const TIMES = ['9:30am', '11:00am', '2:30pm', '4:00pm'];                 // Melbourne time
