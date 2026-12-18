@@ -270,6 +270,20 @@ body.menu-open .menu nav a{opacity:1;transform:none}
   .rv,.split .w>span{opacity:1;transform:none}
   .hero{height:100vh}
 }
+/* email chooser (mailto does nothing on PCs with no mail app) */
+.mx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:#000c;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mx{pointer-events:none}
+.mx.open{opacity:1;visibility:visible;pointer-events:auto}
+.mx .box{width:min(460px,100%);background:#0b0b0b;border:1px solid var(--line);padding:30px 26px 24px;position:relative}
+.mx h3{font-size:24px;margin-bottom:6px}
+.mx p{color:var(--soft);font-size:15px;margin-bottom:20px}
+.mx .opts{display:grid;gap:10px}
+.mx .opts a,.mx .opts button{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line);background:#000;color:var(--ink);font:700 16px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;text-align:left;transition:border-color .2s,color .2s}
+.mx .opts a:hover,.mx .opts button:hover{border-color:var(--g);color:var(--g)}
+.mx .opts span{color:var(--soft);font-weight:500;font-size:13px}
+.mx .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.mx .alt{margin:18px 0 0;font-size:14px}
+.mx .alt a{color:var(--g)}
 </style>
 </head>
 <body>
@@ -285,7 +299,7 @@ body.menu-open .menu nav a{opacity:1;transform:none}
     <a href="#contact">Contact</a>
   </nav>
   <div class="hdr-r">
-    <a class="btn" href="/demo/">Try the demo</a>
+    <a class="btn" href="demo/index.html">Try the demo</a>
     <a class="tel" href="tel:+61432973286"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+61 432 973 286</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
@@ -307,7 +321,7 @@ body.menu-open .menu nav a{opacity:1;transform:none}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="mfoot"><a href="/demo/">Try the ordering demo</a><a href="mailto:hudson@apexsystemsweb.com">Email Hudson</a></div>
+    <div class="mfoot"><a href="demo/index.html">Try the ordering demo</a><a href="mailto:hudson@apexsystemsweb.com">Email Hudson</a></div>
   </div>
 </div>
 
@@ -378,7 +392,7 @@ body.menu-open .menu nav a{opacity:1;transform:none}
   <div class="pin">
     <h2 class="giant" id="h-work" data-slide="left">our work</h2>
     <div class="track" id="track">
-      <a class="wk demo" href="/demo/">
+      <a class="wk demo" href="demo/index.html">
         <div class="phone" aria-hidden="true"><div class="s"><b>Little Fig Café</b><span>Pickup · Ready in 15 min</span><div class="it"><span>Flat white</span><span>$5.00</span></div><div class="it"><span>Smashed avo</span><span>$19.00</span></div><div class="it"><span>Banana bread</span><span>$6.50</span></div><div class="bt">Checkout · $30.50</div></div></div>
         <div class="ov"><div class="k">Live demo</div><h3>Café ordering</h3><p>Order like a customer, then see it land in the kitchen view.</p><span class="go">Try the demo →</span></div>
       </a>
@@ -407,7 +421,7 @@ body.menu-open .menu nav a{opacity:1;transform:none}
         <div class="n"><span data-count="30">0</span>%</div>
         <h3>of every order. Yours costs about 2.2%.</h3>
         <p>With your own ordering, pickup is paid through Square and delivery is booked through Uber Direct for a flat fee that the customer can pay. No commission on your food.</p>
-        <a href="/demo/">See the savings calculator</a>
+        <a href="demo/index.html">See the savings calculator</a>
       </div>
       <div class="tools rv" aria-label="Tools Apex connects">
         <span>Square</span><span>Uber Direct</span><span>Google Business</span><span>OpenTable</span><span>ResDiary</span><span>NowBookIt</span><span>Instagram</span><span>Google Sheets</span><span>Your domain</span>
@@ -474,7 +488,7 @@ body.menu-open .menu nav a{opacity:1;transform:none}
   <div class="marq" aria-hidden="true"><div>Let's talk <em>●</em> <span>Free demo</span> <em>●</em> </div><div>Let's talk <em>●</em> <span>Free demo</span> <em>●</em> </div></div>
   <div class="wrap">
     <div class="row">
-      <div class="rv"><h3>See your venue online</h3><p>Send your business name and you'll get a free sample homepage built with your own details, plus a short call to walk through it. No obligation.</p><p style="margin-top:22px"><a class="btn" style="font-size:13px" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo">Email for a free demo</a></p></div>
+      <div class="rv"><h3>See your venue online</h3><p>Send your business name and you'll get a free sample homepage built with your own details, plus a short call to walk through it. No obligation.</p><p style="margin-top:22px"><a class="btn" style="font-size:13px" href="mailto:hudson@apexsystemsweb.com?subject=Free%20demo%20for%20my%20venue" data-demo>Email for a free demo</a></p></div>
       <div class="rv"><h3>Contact Hudson</h3><a href="mailto:hudson@apexsystemsweb.com">hudson@apexsystemsweb.com</a><a href="tel:+61432973286">+61 432 973 286</a></div>
       <div class="rv"><h3>Location</h3><div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#f3f3ee"/><g stroke="#000" stroke-linecap="round"><line class="hh" x1="50" y1="50" x2="50" y2="28" stroke-width="5"/><line class="mh" x1="50" y1="50" x2="50" y2="16" stroke-width="3"/><line class="sh" x1="50" y1="56" x2="50" y2="12" stroke-width="1.5" stroke="#0a8f2a"/></g><circle cx="50" cy="50" r="3.5"/></svg><div><b>Melbourne, Victoria</b><span class="mtime">&nbsp;</span></div></div><p style="margin-top:14px">Working with cafés and restaurants across Australia.</p></div>
     </div>
@@ -484,6 +498,20 @@ body.menu-open .menu nav a{opacity:1;transform:none}
 
 </main>
 
+<div class="mx" id="mx" role="dialog" aria-modal="true" aria-labelledby="mx-h" aria-hidden="true">
+  <div class="box">
+    <button class="x" id="mx-x" aria-label="Close">&times;</button>
+    <h3 id="mx-h">Email Hudson</h3>
+    <p id="mx-p">Pick how you'd like to send it. The subject is filled in for you.</p>
+    <div class="opts">
+      <a id="mx-gm" target="_blank" rel="noopener">Open in Gmail <span>gmail.com</span></a>
+      <a id="mx-ol" target="_blank" rel="noopener">Open in Outlook <span>outlook.com</span></a>
+      <a id="mx-app">Use my email app <span>Mail, Outlook app</span></a>
+      <button id="mx-cp" type="button">Copy the address <span id="mx-cs">hudson@apexsystemsweb.com</span></button>
+    </div>
+    <p class="alt">Or call or text <a href="tel:+61432973286">+61 432 973 286</a></p>
+  </div>
+</div>
 <script>
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -667,6 +695,42 @@ addEventListener('scroll', markOn, {passive:true}); markOn();
 addEventListener('resize', () => { sizeHero(); sizeDots(); lastY = -1; });
 document.fonts && document.fonts.ready.then(() => { lastY = -1; });
 loop();
+})();
+/* email chooser */
+(() => {
+  const mx = document.getElementById('mx'), q = id => document.getElementById(id);
+  const TO = 'hudson@apexsystemsweb.com';
+  const DEMO_BODY = "Hi Hudson,\n\nI'd like a free demo for my venue.\n\nVenue name:\nSuburb:\nBest phone number:\n\nThanks!";
+  let last = null;
+  const open = (subject, body, demo) => {
+    const s = encodeURIComponent(subject), b = encodeURIComponent(body);
+    q('mx-h').textContent = demo ? 'Ask for your free demo' : 'Email Hudson';
+    q('mx-p').textContent = demo ? "Pick how you'd like to send it. The subject and a short template are filled in: just add your venue name." : "Pick how you'd like to send it.";
+    q('mx-gm').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${s}&body=${b}`;
+    q('mx-ol').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${TO}&subject=${s}&body=${b}`;
+    q('mx-app').href = `mailto:${TO}?subject=${s}&body=${b}`;
+    q('mx-cs').textContent = TO;
+    last = document.activeElement;
+    mx.classList.add('open'); mx.setAttribute('aria-hidden', 'false'); q('mx-gm').focus();
+  };
+  const close = () => { mx.classList.remove('open'); mx.setAttribute('aria-hidden', 'true'); last && last.focus(); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a || mx.contains(a)) return;
+    e.preventDefault();
+    const demo = a.hasAttribute('data-demo');
+    const subj = new URL(a.href).searchParams.get('subject') || 'Website enquiry';
+    open(demo ? subj : subj, demo ? DEMO_BODY : 'Hi Hudson,\n\n', demo);
+  });
+  q('mx-x').onclick = close;
+  mx.addEventListener('click', e => { if (e.target === mx) close(); });
+  mx.querySelectorAll('.opts a').forEach(a => a.addEventListener('click', () => setTimeout(close, 300)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mx.classList.contains('open')) close(); });
+  q('mx-cp').onclick = async () => {
+    try { await navigator.clipboard.writeText(TO); } catch (err) {
+      const t = document.createElement('textarea'); t.value = TO; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    q('mx-cs').textContent = 'Copied!'; setTimeout(() => q('mx-cs').textContent = TO, 1800);
+  };
 })();
 </script>
 </body>
