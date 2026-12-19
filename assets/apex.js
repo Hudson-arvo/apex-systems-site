@@ -126,7 +126,7 @@ bk.innerHTML = `<div class="bk-box">
 </div>`;
 document.body.appendChild(bk);
 const q = s => bk.querySelector(s);
-let pick = {d: '', t: ''}, lastFocus = null;
+let pick = {d: '', t: ''}, lastFocus = null, note = '';
 const press = (box, attr, val) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === val));
 q('#bk-d').onclick = e => { const b = e.target.closest('button'); if (b) { pick.d = b.dataset.d; press(q('#bk-d'), 'd', pick.d); } };
 q('#bk-t').onclick = e => { const b = e.target.closest('button'); if (b) { pick.t = b.dataset.t; press(q('#bk-t'), 't', pick.t); } };
@@ -139,7 +139,7 @@ q('#bk-go').onclick = () => {
   if (miss.length) { q('#bk-e').textContent = 'Please add ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'; return; }
   q('#bk-e').textContent = '';
   const when = `${pick.d}, ${pick.t} (Melbourne time)`;
-  const body = `Hi Hudson, I'd like to book a 15-min call about online ordering.\n\nTime: ${when}\nVenue: ${v}\n${n ? 'Name: ' + n + '\n' : ''}Mobile: ${m}\n\n(Sent from apexsystemsweb.com)`;
+  const body = `Hi Hudson, I'd like to book a 15-min call about online ordering.\n\nTime: ${when}\nVenue: ${v}\n${n ? 'Name: ' + n + '\n' : ''}Mobile: ${m}\n${note ? '\n' + note + '\n' : ''}\n(Sent from apexsystemsweb.com)`;
   const subj = `15-min call: ${v}, ${pick.d} ${pick.t}`;
   const B = encodeURIComponent(body), S = encodeURIComponent(subj);
   q('#bk-sum').innerHTML = `<b>${esc(when)}</b><br>${esc(v)}${n ? ' · ' + esc(n) : ''} · ${esc(m)}`;
@@ -160,7 +160,8 @@ q('#bk-op').addEventListener('click', e => {
 }, true);
 q('#bk-back').onclick = () => step(1);
 
-const openBook = () => {
+const openBook = (withNote = '') => {
+  note = withNote || '';
   if (BOOK_URL) { track('book-call-open'); window.open(BOOK_URL + (venue ? (BOOK_URL.includes('?') ? '&' : '?') + 'name=' + encodeURIComponent(venue) : ''), '_blank', 'noopener'); return; }
   const mx = document.getElementById('mx');            // the site's email chooser, if it is open
   if (mx) { mx.classList.remove('open'); mx.setAttribute('aria-hidden', 'true'); }
@@ -183,7 +184,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && bk.classList.contai
 /* clicks anywhere: booking buttons, and counting phone/email taps */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-book]');
-  if (b) { e.preventDefault(); e.stopPropagation(); openBook(); return; }
+  if (b) { e.preventDefault(); e.stopPropagation(); openBook(b.dataset.bookNote || ''); return; }
   if (bk.contains(e.target)) return;
   const a = e.target.closest('a[href]');
   if (!a) return;

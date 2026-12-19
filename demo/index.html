@@ -191,6 +191,20 @@ label.f small{font-weight:400;color:var(--mut)}
 .keep{font-size:18px;margin:18px 0 0}
 .net{margin:8px 0 0;font-size:16px}
 .net b{white-space:nowrap;color:var(--figt)}
+.sum{margin-top:18px;border:1px solid #1f3d14;background:#0d1f09;border-radius:16px;padding:16px}
+.sum .hd{font-size:16px;color:var(--ink);font-weight:600}
+.sum .hd strong{display:block;font-size:clamp(32px,4vw,46px);font-weight:900;color:var(--g);line-height:1.05;margin:2px 0}
+.sum table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15px}
+.sum th,.sum td{padding:8px 6px;text-align:right;border-bottom:1px solid #1f3d14;white-space:nowrap}
+.sum th{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sum th:first-child,.sum td:first-child{text-align:left;color:var(--mut);font-weight:600}
+.sum td.k{color:var(--g);font-weight:800}
+.sum tr:last-child td{border-bottom:0}
+.sum .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sum .btns button{flex:1 1 200px;min-height:50px;border-radius:12px;font:800 15px "Hanken Grotesk",sans-serif;cursor:pointer;border:1px solid var(--g)}
+.sum .b1{background:var(--g);color:#000}.sum .b1:hover{background:#fff;border-color:#fff}
+.sum .b2{background:transparent;color:var(--g)}.sum .b2:hover{background:#39ff1418}
+@media(max-width:600px){.sum{padding:14px 10px}.sum table{font-size:13.5px}.sum th,.sum td{padding:7px 2px}.sum th{font-size:10.5px;letter-spacing:.02em}}
 .keep strong{font-weight:900;font-size:clamp(28px,3.4vw,40px);color:var(--leaf);white-space:nowrap}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 24px;margin-top:14px}
 .how div{border-top:3px solid var(--g);padding-top:10px}
@@ -260,6 +274,14 @@ label.f small{font-weight:400;color:var(--mut)}
 </div>
 <p class="keep">Switching saves you <strong id="sv"></strong> per order, about <strong id="sy"></strong> a year.</p>
 <p class="net">From a <span id="nv"></span> order you get <b id="n1"></b> on Uber Eats, vs <b id="n2"></b> with your own ordering.</p>
+<div class="sum" id="sum" aria-live="polite">
+<p class="hd">That's about<strong id="sm"></strong>a month back in your pocket.</p>
+<table><thead><tr><th scope="col"></th><th scope="col">Uber Eats</th><th scope="col">Your own</th><th scope="col">You keep</th></tr></thead>
+<tbody><tr><td>Per order</td><td id="s1a"></td><td id="s1b"></td><td class="k" id="s1c"></td></tr>
+<tr><td>Per week</td><td id="s2a"></td><td id="s2b"></td><td class="k" id="s2c"></td></tr>
+<tr><td>Per year</td><td id="s3a"></td><td id="s3b"></td><td class="k" id="s3c"></td></tr></tbody></table>
+<div class="btns"><button class="b1" type="button" id="sbk" data-book>Book a call about these numbers</button><button class="b2" type="button" id="ssh">Share these numbers</button></div>
+</div>
 <p class="fine">Uber Eats commission depends on your plan; 25–30% is typical for delivery. Square's online card fee in Australia is 2.2%. With Uber Direct the customer pays the delivery fee at checkout, so it isn't counted here. Your website care plan isn't included in these sums.</p>
 </div>
 <h2>How it works</h2>
@@ -277,7 +299,7 @@ label.f small{font-weight:400;color:var(--mut)}
 </div>
 </div>
 </main>
-<script src="../assets/apex.js"></script>
+<script src="../assets/apex.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -497,7 +519,20 @@ const calc=()=>{const v=+ov.value,c=+cm.value/100,n=Math.max(0,+wk.value||0);con
 $('#ovo').textContent='$'+v;$('#l1').textContent=`Uber Eats (${cm.value}%)`;
 $('#v1').textContent=money(u);$('#v2').textContent=money(q);
 $('#b1').style.width='100%';$('#b2').style.width=(q/u*100)+'%';
-$('#sv').textContent=money(u-q);$('#nv').textContent='$'+v;$('#n1').textContent=money(v-u);$('#n2').textContent=money(v-q);$('#sy').textContent='$'+Math.round((u-q)*n*52).toLocaleString('en-AU')};
+$('#sv').textContent=money(u-q);$('#nv').textContent='$'+v;$('#n1').textContent=money(v-u);$('#n2').textContent=money(v-q);$('#sy').textContent='$'+Math.round((u-q)*n*52).toLocaleString('en-AU');
+const D=x=>'$'+Math.round(x).toLocaleString('en-AU');
+$('#sm').textContent=D((u-q)*n*52/12);
+[[u,q,'1',money],[u*n,q*n,'2',D],[u*n*52,q*n*52,'3',D]].forEach(([a,b,k,f])=>{$('#s'+k+'a').textContent=f(a);$('#s'+k+'b').textContent=f(b);$('#s'+k+'c').textContent=f(a-b)});
+const V=window.APEX&&APEX.venue;
+SUM=`Ordering savings${V?' for '+V:''}: ${n} delivery orders a week at about $${v} each. Uber Eats (${cm.value}%) takes about ${D(u*n)} a week; your own ordering (Square 2.2%) costs about ${D(q*n)}. That's about ${D((u-q)*n*52/12)} a month, or ${D((u-q)*n*52)} a year, kept.`;
+$('#sbk').dataset.bookNote='My numbers from the demo: '+SUM};
+let SUM='';
+const copyText=async text=>{try{await navigator.clipboard.writeText(text);return}catch(e){}
+const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.parentNode.removeChild(t)};
+$('#ssh').addEventListener('click',async()=>{const b=$('#ssh'),link='https://apexsystemsweb.com/demo/'+(window.APEX&&APEX.venue?'?v='+encodeURIComponent(APEX.venue).replace(/%20/g,'+'):'');
+const text=SUM+' See the demo: '+link;APEX.track('demo-share');
+if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'Ordering savings',text});return}catch(e){if(e.name==='AbortError')return}}
+await copyText(text);b.textContent='Copied! Paste it anywhere';setTimeout(()=>b.textContent='Share these numbers',2200)});
 [ov,wk,cm].forEach(x=>x.addEventListener('input',calc));
 calc();render();progress();
 }
