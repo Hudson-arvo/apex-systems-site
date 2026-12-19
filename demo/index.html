@@ -127,6 +127,18 @@ label.f small{font-weight:400;color:var(--mut)}
 .kh{background:#111;color:var(--ink);border-bottom:1px solid var(--line);padding:16px}
 .kh h2{font-size:24px}
 .kh p{margin:4px 0 0;font-size:14px;opacity:.75}
+.kh .kt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g);border:1px solid #1f3d14;background:#0d1f09;border-radius:99px;padding:4px 10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--g);animation:lp 1.4s infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 #39ff1499}70%{box-shadow:0 0 0 8px #39ff1400}100%{box-shadow:0 0 0 0 #39ff1400}}
+.snd{margin-left:auto;min-height:36px;padding:0 12px;border:1px solid #2e2e2e;border-radius:99px;background:#000;color:var(--ink);font:700 13px "Hanken Grotesk",sans-serif;cursor:pointer}
+.snd[aria-pressed=false]{color:var(--mut)}
+.ko.fresh{animation:kin 1.6s ease-out}
+@keyframes kin{0%{transform:translateY(-10px);opacity:0;box-shadow:0 0 0 3px #39ff14}25%{transform:none;opacity:1}100%{box-shadow:0 0 0 0 #39ff1400}}
+.ktoast{cursor:pointer;position:absolute;left:12px;right:12px;top:12px;z-index:4;background:var(--g);color:#000;border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;box-shadow:0 10px 30px #000a;transform:translateY(-140%);transition:transform .35s ease}
+.ktoast.on{transform:none}
+.ktoast small{display:block;font-weight:600;font-size:13px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.ko.fresh{animation:none}.live i{animation:none}.ktoast{transition:none}}
 .kg{padding:8px 12px}
 .kg h3{font-size:18px;margin:12px 4px 8px;display:flex;gap:8px;align-items:center}
 .kg h3 span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px;letter-spacing:0}
@@ -208,6 +220,7 @@ label.f small{font-weight:400;color:var(--mut)}
 <div class="phone" id="phone">
 <div class="scr" id="scr"></div>
 <button class="bar" id="bar" hidden></button>
+<div class="ktoast" id="ktoast" role="status" aria-live="polite"></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 </div>
 </div>
@@ -306,7 +319,7 @@ let store={orders:[],next:1043};
 const seed=()=>{const now=Date.now();store={next:1043,orders:[
 {id:'s1',num:1041,name:'Priya',mode:'pickup',when:'ASAP',fee:0,status:'new',at:now-4*6e4,lines:[{n:'Flat white',o:'Regular, Oat',q:2,p:5.6},{n:'Banana bread',o:'',q:1,p:6.5}]},
 {id:'s2',num:1042,name:'Tom',mode:'delivery',when:'ASAP',km:4,addr:'14 Station St',fee:fee(4),status:'prep',at:now-11*6e4,lines:[{n:'Big breakfast',o:'Scrambled',q:1,p:24},{n:'Latte',o:'Large, Full cream',q:1,p:5.6},{n:'Iced chocolate',o:'',q:1,p:7.8}]}]}};
-try{const s=JSON.parse(localStorage.getItem('lf-demo')||'null');if(s&&Array.isArray(s.orders)&&s.orders.length){store=s;lastId=s.lastId||null}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('lf-demo')||'null');if(s&&Array.isArray(s.orders)&&s.orders.length&&Date.now()-Math.max(...s.orders.map(o=>o.at||0))<3*36e5){store=s;lastId=s.lastId||null}}catch(e){}
 if(!store.orders.length)seed();
 const save=()=>{store.lastId=lastId;try{localStorage.setItem('lf-demo',JSON.stringify(store))}catch(e){}};
 const sub=ls=>ls.reduce((a,l)=>a+l.q*l.p,0);
@@ -370,15 +383,41 @@ const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'jus
 const NEXT={new:['prep','Start making'],prep:['ready','Mark ready'],ready:['done','']};
 const renderKit=()=>{const g=[['new','New'],['prep','Being made'],['ready','Ready']];
 const done=store.orders.filter(o=>o.status==='done').length;
-scr.innerHTML=`<div class="kh"><h2>Kitchen screen</h2><p>${esc(CAFE)} · paid orders appear here straight away</p></div>
-${g.map(([s,n])=>{const os=store.orders.filter(o=>o.status===s).sort((a,b)=>a.at-b.at);return`<div class="kg"><h3>${n} <span>${os.length}</span></h3>${os.length?os.map(o=>`<article class="ko ${s}"><header><b>#${o.num}</b><span>${esc(o.name)}</span><span class="badge">${o.mode==='delivery'?`Delivery · ${o.km} km`:`Pickup · ${esc(o.when)}`}</span></header>
+scr.innerHTML=`<div class="kh"><div class="kt"><h2>Kitchen screen</h2><span class="live"><i></i>Live</span><button class="snd" data-act="snd" aria-pressed="${sound}">${sound?'Sound on':'Sound off'}</button></div><p>${esc(CAFE)} · new paid orders pop up here, with a chime</p></div>
+${g.map(([s,n])=>{const os=store.orders.filter(o=>o.status===s).sort((a,b)=>a.at-b.at);return`<div class="kg"><h3>${n} <span>${os.length}</span></h3>${os.length?os.map(o=>`<article class="ko ${s}${Date.now()-o.at<2500?' fresh':''}"><header><b>#${o.num}</b><span>${esc(o.name)}</span><span class="badge">${o.mode==='delivery'?`Delivery · ${o.km} km`:`Pickup · ${esc(o.when)}`}</span></header>
 <ul>${o.lines.map(l=>`<li>${l.q}× ${esc(l.n)}${l.o?` <small>${esc(l.o)}</small>`:''}${l.note?` <small>· ${esc(l.note)}</small>`:''}</li>`).join('')}</ul>
 <footer><span>Placed ${ago(o.at)} · ${money(sub(o.lines)+o.fee)}</span><button data-act="adv" data-id="${esc(o.id)}">${s==='ready'?(o.mode==='delivery'?'Handed to driver':'Collected'):NEXT[s][1]}</button></footer></article>`).join(''):'<p class="empty">Nothing here.</p>'}</div>`}).join('')}
 <div class="kfoot"><span>Completed: ${done}</span><button data-act="reset">Reset demo</button></div>`;
 renderBar()};
 
+/* live orders: while Kitchen view is open, pretend customers order every ~20 s */
+const NAMES=['Mia','Jack','Olivia','Noah','Chloe','Liam','Ava','Ethan','Zoe','Lucas','Grace','Leo','Isla','Oscar','Ruby','Hugo','Sienna','Max','Priya','Daniel','Mei','Ari','Sofia','Tom'];
+const NOTES=['','','','','extra hot','no sugar','gluten free please','sauce on the side','in a keep cup'];
+let sound=true,liveT=null,toastT=null,actx=null;
+const chime=()=>{if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+[[988,0],[1319,.16]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.65)})}catch(e){}};
+const pickN=a=>a[Math.floor(Math.random()*a.length)];
+const fakeOrder=()=>{const all=Object.values(ITEMS),lines=[],n=1+Math.floor(Math.random()*3);
+for(let k=0;k<n;k++){const it=pickN(all);let p=it.p;const lab=[];
+it.opts.forEach(g=>{const G=OPT[g];if(G.one){const x=Math.random()<.6?G.o[0]:pickN(G.o);if(x!==G.o[0]||g==='size'||g==='milk'||g==='eggs'){lab.push(x[0]);p+=x[1]}}else if(Math.random()<.25){const x=pickN(G.o);lab.push(x[0]);p+=x[1]}});
+const ex=lines.find(l=>l.n===it.n&&l.o===lab.join(', '));if(ex)ex.q++;else lines.push({n:it.n,o:lab.join(', '),note:it.ic==='cup'?pickN(NOTES):'',q:Math.random()<.2?2:1,p:Math.round(p*100)/100})}
+const del=Math.random()<.3,k=pickN([2,3,5,8]);
+return{id:'s'+Date.now(),num:store.next++,name:pickN(NAMES),mode:del?'delivery':'pickup',when:'ASAP',km:del?k:0,addr:'',fee:del?fee(k):0,status:'new',at:Date.now(),lines,sim:true}};
+const toast=o=>{const t=$('#ktoast');t.innerHTML=`New order #${o.num} · ${esc(o.name)}<small>${o.lines.reduce((a,l)=>a+l.q,0)} item${o.lines.reduce((a,l)=>a+l.q,0)>1?'s':''} · ${o.mode==='delivery'?'Uber Direct delivery':'Pickup ASAP'} · ${money(sub(o.lines)+o.fee)} paid</small>`;
+t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)};
+const arrive=()=>{liveT=null;if(view!=='kit'||document.hidden)return;
+if(store.orders.filter(o=>o.status==='new').length<4){const o=fakeOrder();store.orders.push(o);
+store.orders=store.orders.filter(x=>x.status!=='done'||!x.sim||Date.now()-x.at<36e5).slice(-40);save();
+const y=scr.scrollTop;renderKit();scr.scrollTop=y;toast(o);chime()}
+liveT=setTimeout(arrive,17000+Math.random()*10000)};
+const liveOn=first=>{clearTimeout(liveT);liveT=setTimeout(arrive,first?5000:9000)};
+const liveOff=()=>{clearTimeout(liveT);liveT=null;$('#ktoast').classList.remove('on')};
+$('#ktoast').addEventListener('click',()=>{clearTimeout(toastT);$('#ktoast').classList.remove('on')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)liveOff();else if(view==='kit')liveOn(false)});
+
 const render=()=>{view==='cust'?renderCust():renderKit();$('#t-cust').setAttribute('aria-pressed',view==='cust');$('#t-kit').setAttribute('aria-pressed',view==='kit')};
-const setView=v=>{view=v;close();scr.scrollTop=0;render()};
+const setView=v=>{view=v;close();scr.scrollTop=0;render();v==='kit'?liveOn(true):liveOff()};
 $('#t-cust').addEventListener('click',()=>setView('cust'));
 $('#t-kit').addEventListener('click',()=>{setView('kit');APEX.trackOnce('demo-kitchen')});
 bar.addEventListener('click',cartSheet);
@@ -402,6 +441,7 @@ const o={id:'o'+Date.now(),num:store.next++,name:form.cname.trim().slice(0,40),m
 store.orders.push(o);lastId=o.id;cart=[];save();renderCust();statusSheet();APEX.track('demo-order')}
 else if(a==='status')statusSheet();
 else if(a==='kitchen')setView('kit');
+else if(a==='snd'){sound=!sound;b.setAttribute('aria-pressed',sound);b.textContent=sound?'Sound on':'Sound off';if(sound)chime()}
 else if(a==='adv'){const o=store.orders.find(x=>x.id===b.dataset.id);if(o){o.status=NEXT[o.status][0];save();const y=scr.scrollTop;renderKit();scr.scrollTop=y}}
 else if(a==='reset'){seed();lastId=null;cart=[];save();renderKit()}
 });
