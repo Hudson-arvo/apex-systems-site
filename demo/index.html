@@ -49,6 +49,27 @@ a{color:var(--figt)}
 .head{grid-area:head}.rest{grid-area:rest}.appcol{grid-area:app;position:sticky;top:16px}
 .head h1{font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .head p{color:var(--mut);max-width:60ch;margin:12px 0 0}
+.prog{list-style:none;padding:0;margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap;counter-reset:pg}
+.prog li{counter-increment:pg;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:700;color:var(--mut);background:var(--card)}
+.prog li::before{content:counter(pg);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #3a3a3a;font-size:12px;font-weight:800}
+.prog li.now{color:var(--ink);border-color:#3a3a3a}
+.prog li.now::before{border-color:var(--g);color:var(--g)}
+.prog li.done{color:var(--ink);border-color:#1f3d14;background:#0d1f09}
+.prog li.done::before{content:"✓";background:var(--g);border-color:var(--g);color:#000}
+.fin{text-align:center;padding:6px 2px 2px}
+.fin .tick{width:64px;height:64px;margin:4px auto 12px;border-radius:50%;background:var(--g);color:#000;display:grid;place-items:center;font-size:34px;font-weight:900;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+.fin h3{font-size:26px;line-height:1.15}
+.fin>p{color:var(--mut);margin:8px 0 0}
+.fin ol{list-style:none;padding:0;margin:16px 0;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fin ol li{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.fin ol li:last-child{border-bottom:0}
+.fin ol b{color:var(--g);min-width:18px}
+.fin .save{background:#0d1f09;border:1px solid #1f3d14;border-radius:14px;padding:14px;margin:0 0 6px;font-size:15px;color:var(--ink)}
+.fin .save strong{display:block;font-size:30px;color:var(--g);font-weight:900;margin-top:2px}
+.fin .alt{display:block;margin-top:12px;color:var(--g);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fin .tick{animation:none}}
+@media(max-width:600px){.prog li{font-size:13px;padding:6px 10px 6px 6px}}
 .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}
 .tabs button{flex:1;border:0;background:none;border-radius:999px;min-height:44px;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--btn);color:#000}
@@ -214,6 +235,7 @@ label.f small{font-weight:400;color:var(--mut)}
 <div class="head">
 <h1>Try the ordering app your café could have</h1>
 <p>Order something as a customer, then switch to Kitchen view to see it arrive and move it along. The customer's screen updates as you do.</p>
+<ol class="prog" id="prog" aria-label="Your progress"><li>Place an order</li><li>Make it in the kitchen</li><li>Hand it over</li></ol>
 </div>
 <div class="appcol">
 <div class="tabs" role="group" aria-label="Which screen to show"><button id="t-cust" aria-pressed="true">Customer view</button><button id="t-kit" aria-pressed="false">Kitchen view</button></div>
@@ -416,6 +438,25 @@ const liveOff=()=>{clearTimeout(liveT);liveT=null;$('#ktoast').classList.remove(
 $('#ktoast').addEventListener('click',()=>{clearTimeout(toastT);$('#ktoast').classList.remove('on')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)liveOff();else if(view==='kit')liveOn(false)});
 
+/* finish line: progress guide, and a closing screen when their order is handed over */
+let finShown=false,simDone=0;try{finShown=sessionStorage.getItem('lf-fin')==='1'}catch(e){}
+const mine=()=>store.orders.find(o=>o.id===lastId&&!o.sim);
+const progress=()=>{const o=mine(),st=o?STAT[o.status]:-1;
+const steps=[!!o,st>=1,st>=3];const now=steps.indexOf(false);
+document.querySelectorAll('#prog li').forEach((li,k)=>{li.className=steps[k]?'done':k===now?'now':''})};
+const finish=how=>{if(finShown)return;finShown=true;try{sessionStorage.setItem('lf-fin','1')}catch(e){}
+const o=mine(),V=window.APEX&&APEX.venue,wk=+($('#wk')&&$('#wk').value)||40,yr=$('#sy')?$('#sy').textContent:'';
+liveOff();
+open('finish',`<div class="fin"><div class="tick" aria-hidden="true">✓</div>
+<h3>${how==='own'?'Order handed over. That\'s the whole flow!':'Nice work, kitchen cleared!'}</h3>
+<p>${how==='own'?`${esc(o?o.name:'Your customer')} ordered from their phone, the kitchen got it straight away, and they were kept updated at every step.`:'Orders came in, the kitchen made them and customers were kept updated at every step.'}</p>
+<ol><li><b>✓</b><span>No app for customers to download</span></li><li><b>✓</b><span>Card payments go straight to your Square account</span></li><li><b>✓</b><span>No commission on any order</span></li></ol>
+${yr?`<div class="save">At ${wk} delivery orders a week, switching from Uber Eats keeps about<strong>${esc(yr)} a year</strong>in your pocket.</div>`:''}
+<button class="cta" data-book>Book a 15-min call about ${V?esc(V):'your café'}</button>
+<a class="alt" href="tel:+61432973286">Or call Hudson: 0432 973 286</a>
+<button class="cta ghost" data-act="close">Keep playing</button></div>`);
+APEX.track('demo-finish')};
+
 const render=()=>{view==='cust'?renderCust():renderKit();$('#t-cust').setAttribute('aria-pressed',view==='cust');$('#t-kit').setAttribute('aria-pressed',view==='kit')};
 const setView=v=>{view=v;close();scr.scrollTop=0;render();v==='kit'?liveOn(true):liveOff()};
 $('#t-cust').addEventListener('click',()=>setView('cust'));
@@ -438,12 +479,13 @@ else if(a==='place'){const err=$('#err');
 if(!form.cname.trim()){err.textContent='Add your name so the café knows whose order it is.';return}
 if(mode==='delivery'&&!form.addr.trim()){err.textContent='Add a delivery address.';return}
 const o={id:'o'+Date.now(),num:store.next++,name:form.cname.trim().slice(0,40),mode,when:mode==='pickup'?form.ptime:'ASAP',km:mode==='delivery'?km:0,addr:form.addr.trim().slice(0,80),fee:mode==='delivery'?fee(km):0,status:'new',at:Date.now(),lines:cart.map(l=>({n:l.n,o:l.o,note:l.note,q:l.q,p:l.p}))};
-store.orders.push(o);lastId=o.id;cart=[];save();renderCust();statusSheet();APEX.track('demo-order')}
+store.orders.push(o);lastId=o.id;cart=[];save();renderCust();statusSheet();progress();APEX.track('demo-order')}
 else if(a==='status')statusSheet();
 else if(a==='kitchen')setView('kit');
 else if(a==='snd'){sound=!sound;b.setAttribute('aria-pressed',sound);b.textContent=sound?'Sound on':'Sound off';if(sound)chime()}
-else if(a==='adv'){const o=store.orders.find(x=>x.id===b.dataset.id);if(o){o.status=NEXT[o.status][0];save();const y=scr.scrollTop;renderKit();scr.scrollTop=y}}
-else if(a==='reset'){seed();lastId=null;cart=[];save();renderKit()}
+else if(a==='adv'){const o=store.orders.find(x=>x.id===b.dataset.id);if(o){o.status=NEXT[o.status][0];save();const y=scr.scrollTop;renderKit();scr.scrollTop=y;progress();
+if(o.status==='done'){if(o.id===lastId&&!o.sim)setTimeout(()=>finish('own'),600);else if(++simDone>=3&&!mine())setTimeout(()=>finish('kitchen'),600)}}}
+else if(a==='reset'){seed();lastId=null;cart=[];save();renderKit();progress()}
 });
 panel.addEventListener('input',e=>{const t=e.target;if(t.id in form)form[t.id]=t.value;if(openSheet==='item')updItem()});
 panel.addEventListener('change',e=>{const t=e.target;if(t.id==='km'){km=+t.value;cartSheet()}else if(t.id==='ptime')form.ptime=t.value;else if(openSheet==='item')updItem()});
@@ -457,7 +499,7 @@ $('#v1').textContent=money(u);$('#v2').textContent=money(q);
 $('#b1').style.width='100%';$('#b2').style.width=(q/u*100)+'%';
 $('#sv').textContent=money(u-q);$('#nv').textContent='$'+v;$('#n1').textContent=money(v-u);$('#n2').textContent=money(v-q);$('#sy').textContent='$'+Math.round((u-q)*n*52).toLocaleString('en-AU')};
 [ov,wk,cm].forEach(x=>x.addEventListener('input',calc));
-calc();render();
+calc();render();progress();
 }
 </script>
 </body>
